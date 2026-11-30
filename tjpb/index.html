@@ -22,9 +22,10 @@
 
   >>> CHECKOUT: https://pay.kiwify.com.br/mJ4e664 (produto Kiwify 52fafee0-d92e-11f1-8763-47ee04beed9a; src=tjpb),
       definido num único lugar (variável CHECKOUT no script do fim).
-  >>> PREÇO: R$ 147 até 18/11/2026 (fim das inscrições); R$ 247 a partir de 19/11/2026.
-      A partir de 19/11 o script troca sozinho os textos de preço (.pr), esconde as linhas de lançamento (.lanc)
-      e mostra as linhas .pos. A Kiwify e a amostra continuam precisando da troca manual.
+  >>> PREÇO: R$ 247 desde 19/11/2026 (o lançamento de R$ 147 foi até 18/11, fim das inscrições).
+      O script de troca por data (.pr, .lanc, .pos) saiu em 30/11/2026: o preço agora está fixo no HTML.
+      PARCELA (30/11/2026, GB): parcelamento antes do total. Checkout: 12x de R$ 25,55 (com juros da Kiwify) sobre R$ 247.
+      Se o preço mudar, conferir a nova parcela no checkout e trocar nos botões, no topo, na oferta, na barra e na amostra.
   Fatos do edital: MATERIAIS - CONCURSOS/tjpb-analista/LEVANTAMENTO-E-ESTRUTURA.md.
   Números da banca: fontes-banca/GUIA-PEGADINHAS-FGV.md (2.014 questões).
   Sem capa própria: a faixa usa a página 1 real do Dia 1 (amostra/p1.webp).
@@ -111,6 +112,8 @@ dialog.zoom .fechar{position:fixed;top:12px;right:14px;width:44px;height:44px;bo
 .oferta .valor{display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:34px}
 .oferta .valor s{font-family:var(--sans);color:var(--suave);font-size:20px}
 .oferta .valor .preco{font-size:56px;line-height:1}
+.oferta .preco small{font-size:.42em;margin-right:6px;vertical-align:.35em}
+.oferta .avista{margin-top:8px;font-family:var(--sans);font-size:15.5px;color:var(--suave)}
 .oferta .acao{display:flex;justify-content:center;margin-top:22px}
 .oferta .btn{font-size:17px;padding:17px 34px}
 
@@ -173,7 +176,6 @@ footer .w{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wra
   .oferta .btn{width:100%}
   .fim .acao .btn{width:100%}
 }
-.pos{display:none}
 </style>
 <!-- Meta Pixel + repasse de UTM, como nas outras páginas do site -->
 <script>
@@ -205,10 +207,10 @@ fbq('track','ViewContent',{content_name:'TJPB Analista · página de vendas'});
   </div>
   <div class="faixa-capa"><div class="capa"><img src="amostra/p1.webp" alt="Roteiro do Dia 1 do TJPB dia a dia, com as etapas e os tempos" width="1100" height="1556" fetchpriority="high"></div></div>
   <div class="w">
-    <div class="acao"><a class="btn" data-comprar data-local="topo" href="#oferta" id="cta1">Quero o material por&nbsp;<span class="pr">R$ 147</span></a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
+    <div class="acao"><a class="btn" data-comprar data-local="topo" href="#oferta" id="cta1">Quero o material por 12x de R$ 25,55</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
     <p class="faltam-linha" data-faltam="2027-01-24" hidden><span></span></p>
     <p class="quando">A prova é no domingo, 24 de janeiro, das 13h às 18h: 60 questões e um estudo de caso na mesma tarde. O cronograma vai até 23 de janeiro, de segunda a sábado, com o domingo livre.</p>
-    <p class="discreto">Um PDF por semana · as semanas já liberadas chegam na compra</p>
+    <p class="discreto">12x de R$ 25,55 ou R$ 247 à vista · Um PDF por semana · as semanas já liberadas chegam na compra</p>
     <p class="discreto bcron-linha" data-bonus-linha hidden>Bônus: cronograma personalizado para 10 compradores (<span>restam 10</span>)</p>
   </div>
 </div>
@@ -249,9 +251,8 @@ fbq('track','ViewContent',{content_name:'TJPB Analista · página de vendas'});
     <p class="bcron-fim">As vagas do bônus deste material se encerraram.</p>
     <p class="bcron-nota">O link da anamnese chega com a sua compra. As vagas vão para os 10 primeiros que a enviarem, em até 7 dias após a compra. Entrega em até 5 dias úteis. Sem acompanhamento: é o seu plano, para executar.</p>
   </aside>
-  <div class="valor"><s class="lanc">R$ 247</s><span class="preco pr">R$ 147</span></div>
+  <div class="valor"><span class="preco"><small>12x de</small> R$ 25,55</span></div><p class="avista">ou R$ 247 à vista no Pix, cartão ou boleto</p>
   <div class="acao"><a class="btn" data-comprar data-local="oferta" href="#oferta">Comprar o TJPB dia a dia</a></div>
-  <p class="discreto"><span class="lanc">R$ 147 até 18/11, último dia de inscrição; depois, R$ 247 · </span>Pix, boleto ou cartão em até 12x</p>
   <p class="discreto">11 PDFs, um por segunda, de 09/11 a 18/01 · 177 temas · acesso até o dia da prova</p>
 </div></section>
 
@@ -260,11 +261,11 @@ fbq('track','ViewContent',{content_name:'TJPB Analista · página de vendas'});
   <p class="nota">Escrevi cada dia para caber em perto de duas horas e meia. Se ficou alguma dúvida, leia o Dia 1 inteiro antes de comprar. Ele mostra o material melhor do que eu.</p>
   <p class="assina">Gullit Belo · @mentoriagb</p>
   <p class="quem">Quase vinte aprovações em concursos de tribunais (estaduais, federais, do trabalho e eleitorais), do Ministério Público, da AGU, do INSS e de universidades, além da OAB. Hoje sou servidor no TRT.</p>
-  <div class="acao"><a class="btn" data-comprar data-local="final" href="#oferta">Quero o material por&nbsp;<span class="pr">R$ 147</span></a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
+  <div class="acao"><a class="btn" data-comprar data-local="final" href="#oferta">Quero o material por 12x de R$ 25,55</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
 </div></section>
 </main>
 
-<div class="barra" id="barra"><p>TJPB dia a dia<span class="preco"><span class="lanc">de R$ 247 por R$ 147</span><span class="pos">R$ 247 em até 12x</span></span></p><a class="btn" data-comprar data-local="barra" href="#oferta">Comprar</a></div>
+<div class="barra" id="barra"><p>TJPB dia a dia<span class="preco">12x de R$ 25,55 ou R$ 247</span></p><a class="btn" data-comprar data-local="barra" href="#oferta">Comprar</a></div>
 
 <footer><div class="w"><span>Material independente, sem vínculo com o Tribunal de Justiça do Estado da Paraíba ou com a Fundação Getulio Vargas.</span><span><a href="../">@mentoriagb</a> · <a href="../privacidade/">Privacidade</a></span></div></footer>
 
@@ -300,14 +301,6 @@ fbq('track','ViewContent',{content_name:'TJPB Analista · página de vendas'});
 var CHECKOUT="https://pay.kiwify.com.br/mJ4e664";
 
 (function(){
-  /* Preço: até 18/11/2026, R$ 147 (de R$ 247). A partir de 19/11, R$ 247 e somem as linhas de lançamento. */
-  var hoje=new Date(new Date().toDateString()),FIM=new Date(2026,10,18);
-  if(hoje>FIM){
-    document.querySelectorAll(".lanc").forEach(function(e){e.style.display="none"});
-    document.querySelectorAll(".pos").forEach(function(e){e.style.display="inline"});
-    document.querySelectorAll(".pr").forEach(function(e){e.textContent=e.textContent.replace("147","247")});
-  }
-
   var q=new URLSearchParams(location.search),keep=new URLSearchParams();
   q.forEach(function(v,k){if(/^utm_|^src$/.test(k))keep.set(k,v)});
   var temCheckout=/^https:\/\//.test(CHECKOUT);

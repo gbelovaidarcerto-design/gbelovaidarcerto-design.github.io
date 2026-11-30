@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234A2C6B'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23ffffff' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Public+Sans:wght@600;700&display=swap">
-<!-- Amostra do Dia 1 do DPE-PB dia a dia (Técnico da Defensoria). CSS da oab-30dias/amostra, cores de dpepb/index.html (ameixa). Preço como na página de vendas: R$ 197 (promoção encerrada). -->
+<!-- Amostra do Dia 1 do DPE-PB dia a dia (Técnico da Defensoria). CSS da oab-30dias/amostra, cores de dpepb/index.html (ameixa). Preço como na página de vendas: R$ 197 (promoção encerrada), 12x de R$ 20,37 no checkout; se o preço mudar, trocar a parcela junto. -->
 <style>
 :root{
   color-scheme:light;
@@ -75,6 +75,7 @@ s{text-decoration-color:var(--vermelho);text-decoration-thickness:2px}
 .fim .valor s{font-family:var(--sans);color:var(--suave);font-size:20px}
 .fim .valor .preco{font-size:56px;line-height:1}
 .fim .valor small{flex-basis:100%;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--suave)}
+.fim .valor .preco small{flex-basis:auto;font-size:.42em;font-weight:700;color:inherit;margin-right:6px;vertical-align:.35em}
 .fim .acao{margin-top:24px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .fim .acao .btn{font-size:17px;padding:17px 34px}
 
@@ -137,7 +138,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="fim" id="fim"><div class="w">
   <h2>Gostou do jeito de explicar?</h2>
   <p class="nota">O material completo tem 49 dias, para os 124 temas do edital, num PDF por semana.</p>
-  <div class="valor"><span class="preco">R$ 197</span><small>em até 12x no cartão</small></div>
+  <div class="valor"><span class="preco"><small>12x de</small> R$ 20,37</span><small>ou R$ 197 à vista no Pix, cartão ou boleto</small></div>
   <div class="acao"><a class="btn" data-origem href="../#oferta">Ver o material e comprar</a></div>
   <p class="discreto">Semana 1 na compra · as semanas já liberadas chegam na hora</p>
 </div></section>

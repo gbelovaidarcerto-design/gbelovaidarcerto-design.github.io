@@ -31,8 +31,11 @@
     OAB 1ª fase em 100 dias: 49º Exame, FGV, objetiva prevista para 09/05/2027, R$ 197 (de R$ 297) até 10/01/2027.
     TRT 8 dia a dia: FCC, prova prevista para 17/01/2027, R$ 197 por cargo (promoção encerrada em 14/11/2026).
       Jurisprudência para o TRT 8ª Região: R$ 67 no checkout do dia a dia, R$ 97 avulso.
-    TJPB dia a dia: FGV, prova em 24/01/2027, R$ 247.
-      O script do fim troca sozinho o preço a partir de 19/11 (atributos data-ate e data-depois), como a página do TJPB.
+    TJPB dia a dia: FGV, prova em 24/01/2027, R$ 247 (fixo no HTML desde 30/11; a troca por data do lançamento saiu).
+    TJSP dia a dia: Vunesp, prova prevista para 14/03/2027, R$ 147 até 10/12/2026, depois R$ 247.
+      O script do fim troca sozinho o preço a partir de 11/12 (atributos data-ate, data-depois e data-depois-avista).
+  PARCELA (30/11/2026, GB): cada faixa mostra primeiro o parcelamento em 12x do checkout (com juros da Kiwify) e embaixo o valor à vista.
+    R$ 147 = 12x de R$ 15,20 · R$ 197 = 12x de R$ 20,37 · R$ 247 = 12x de R$ 25,55. Preço novo: conferir a parcela no checkout e trocar as duas.
     TRT 4 dia a dia: FCC, prova prevista para 31/01/2027, R$ 197 por cargo (promoção encerrada em 25/11).
     DPE-PB dia a dia, Técnico: FCC, prova prevista para 28/02/2027, R$ 197 (promoção encerrada).
     DPE-PB dia a dia, Analista: FCC, prova prevista para 28/02/2027, R$ 247 (promoção encerrada).
@@ -105,6 +108,7 @@ p{margin:0}
 .cad .valor{display:flex;justify-content:flex-end;align-items:baseline;gap:12px}
 .cad .valor s{font-family:var(--sans);font-weight:700;font-size:18px;color:rgba(255,255,255,.8);text-decoration-color:#fff;text-decoration-thickness:2px}
 .cad .valor .preco{font-size:44px;line-height:1}
+.cad .preco small{font-size:.42em;margin-right:6px;vertical-align:.35em}
 .cad .ate{font-family:var(--sans);font-size:13px;font-weight:600;color:rgba(255,255,255,.9);margin-top:6px}
 .cad .btn{margin-top:16px;min-width:230px}
 .cad .dia1{display:block;margin-top:12px;font-family:var(--sans);font-weight:700;font-size:15px;color:#fff}
@@ -139,6 +143,7 @@ p{margin:0}
 .bonus-geral[hidden],.cad .bv[hidden]{display:none}
 .cad .bv{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ouro);margin-top:8px}
 .par .cad .bv{width:100%;margin-top:-4px}
+.par .cad .direita > .ate{width:100%;margin-top:-6px}
 
 /* fim */
 .fim{text-align:center;padding-block:70px 80px}
@@ -237,9 +242,10 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
     <p class="cargo">1ª fase, prova objetiva</p>
     <p class="prova" data-prova="2027-01-10"><b>Prova em 10 de janeiro de 2027</b> (data provável)</p>
   </div>
-  <p class="pg">30 dias de estudo, de segunda a sábado, começando em 30 de novembro, organizados pelo que a FGV mais cobra.</p>
+  <p class="pg">30 dias de estudo, de segunda a sábado, até a prova de janeiro, organizados pelo que a FGV mais cobra.</p>
   <div class="direita">
-    <div class="valor"><s>R$ 197</s><span class="preco">R$ 147</span></div>
+    <div class="valor"><span class="preco"><small>12x de</small> R$ 15,20</span></div>
+    <p class="ate">ou R$ 147 à vista (de <s>R$ 197</s>)</p>
     <p class="bv" data-bonus-vagas="oab" hidden></p>
     <a class="btn branco" data-origem data-local="oab" href="../oab-30dias/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../oab-30dias/amostra/?src=materiais">Ler o Dia 1 grátis</a>
@@ -256,7 +262,8 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   </div>
   <p class="pg">O edital inteiro em 100 dias de estudo, até a véspera da objetiva de maio, com a lei de 2026. Comece no dia da compra.</p>
   <div class="direita">
-    <div class="valor"><s>R$ 297</s><span class="preco">R$ 197</span></div>
+    <div class="valor"><span class="preco"><small>12x de</small> R$ 20,37</span></div>
+    <p class="ate">ou R$ 197 à vista (de <s>R$ 297</s>)</p>
     <p class="bv" data-bonus-vagas="oab-100dias" hidden></p>
     <a class="btn branco" data-origem data-local="oab100" href="../oab-100dias/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../oab-100dias/amostra/?src=materiais">Ler o Dia 1 grátis</a>
@@ -278,7 +285,7 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
     <p class="extra">Extra: a Jurisprudência para o TRT 8ª Região (súmulas, OJs e teses do TST, do STF e do STJ) sai por R$ 67 junto com o dia a dia. <a data-origem data-local="trt8-jurisprudencia" href="../trt8/jurisprudencia/?src=materiais">Ver a Jurisprudência</a></p>
   </div>
   <div class="direita">
-    <div><div class="valor"><span class="preco">R$ 197</span></div><p class="ate">por cargo</p><p class="bv" data-bonus-vagas="trt8" hidden></p></div>
+    <div><div class="valor"><span class="preco"><small>12x de</small> R$ 20,37</span></div><p class="ate">por cargo, ou R$ 197 à vista</p><p class="bv" data-bonus-vagas="trt8" hidden></p></div>
     <a class="btn branco" data-origem data-local="trt8" href="../trt8/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../trt8/amostra/?src=materiais">Ler o Dia 1 grátis</a>
   </div>
@@ -294,7 +301,7 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   </div>
   <p class="pg">Um material por cargo, com uma página de Discursiva em cada dia de estudo.</p>
   <div class="direita">
-    <div><div class="valor"><span class="preco">R$ 197</span></div><p class="ate">por cargo</p><p class="bv" data-bonus-vagas="trt4" hidden></p></div>
+    <div><div class="valor"><span class="preco"><small>12x de</small> R$ 20,37</span></div><p class="ate">por cargo, ou R$ 197 à vista</p><p class="bv" data-bonus-vagas="trt4" hidden></p></div>
     <a class="btn branco" data-origem data-local="trt4" href="../trt4/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../trt4/amostra/?src=materiais">Ler o Dia 1 grátis</a>
   </div>
@@ -310,8 +317,8 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
     <p class="prova" data-prova="2027-01-24"><b>Prova em 24 de janeiro de 2027</b> (domingo, das 13h às 18h)</p>
   </div>
   <p class="pg">66 dias de estudo, de segunda a sábado, com um estudo de caso por dia até a reta final.</p>
-  <div class="direita" data-ate="2026-11-18" data-depois="R$ 247">
-    <div><div class="valor"><span class="preco">R$ 247</span></div><p class="bv" data-bonus-vagas="tjpb" hidden></p></div>
+  <div class="direita">
+    <div><div class="valor"><span class="preco"><small>12x de</small> R$ 25,55</span></div><p class="ate">ou R$ 247 à vista</p><p class="bv" data-bonus-vagas="tjpb" hidden></p></div>
     <a class="btn branco" data-origem data-local="tjpb" href="../tjpb/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../tjpb/amostra/?src=materiais">Ler o Dia 1 grátis</a>
   </div>
@@ -327,7 +334,7 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   </div>
   <p class="pg">Os 124 temas do edital em 49 dias, escrito para quem começa do zero.</p>
   <div class="direita">
-    <div><div class="valor"><span class="preco">R$ 197</span></div><p class="bv" data-bonus-vagas="dpepb" hidden></p></div>
+    <div><div class="valor"><span class="preco"><small>12x de</small> R$ 20,37</span></div><p class="ate">ou R$ 197 à vista</p><p class="bv" data-bonus-vagas="dpepb" hidden></p></div>
     <a class="btn branco" data-origem data-local="dpepb" href="../dpepb/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../dpepb/amostra/?src=materiais">Ler o Dia 1 grátis</a>
   </div>
@@ -343,7 +350,7 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   </div>
   <p class="pg">Os 224 temas do edital em 88 dias, com uma página de Redação por dia.</p>
   <div class="direita">
-    <div><div class="valor"><span class="preco">R$ 247</span></div><p class="bv" data-bonus-vagas="dpepb-analista" hidden></p></div>
+    <div><div class="valor"><span class="preco"><small>12x de</small> R$ 25,55</span></div><p class="ate">ou R$ 247 à vista</p><p class="bv" data-bonus-vagas="dpepb-analista" hidden></p></div>
     <a class="btn branco" data-origem data-local="dpepb-analista" href="../dpepb-analista/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../dpepb-analista/amostra/?src=materiais">Ler o Dia 1 grátis</a>
   </div>
@@ -358,8 +365,8 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
     <p class="prova" data-prova="2027-03-14"><b>Prova prevista para 14 de março de 2027</b> (70 objetivas e 2 discursivas no mesmo dia)</p>
   </div>
   <p class="pg">De segunda a sábado, cerca de duas horas por dia, com os artigos do edital grifados no que a Vunesp troca.</p>
-  <div class="direita" data-ate="2026-12-10" data-depois="R$ 247">
-    <div><div class="valor"><span class="preco">R$ 147</span></div></div>
+  <div class="direita" data-ate="2026-12-10" data-depois="R$ 25,55" data-depois-avista="ou R$ 247 à vista">
+    <div><div class="valor"><span class="preco"><small>12x de</small> R$ 15,20</span></div><p class="ate">ou R$ 147 à vista até 10/12</p></div>
     <a class="btn branco" data-origem data-local="tjsp" href="../tjsp/?src=materiais">Ver o material</a>
     <a class="dia1" data-origem href="../tjsp/amostra/?src=materiais">Ler o Dia 1 grátis</a>
   </div>
@@ -406,13 +413,14 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   var hoje=new Date(new Date().toDateString());
   function dia(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 
-  /* Preço com data de troca (hoje só o TJPB, que também troca sozinho na própria página a partir de 19/11). */
+  /* Preço com data de troca (hoje só o TJSP, R$ 147 até 10/12/2026). data-depois = parcela nova em 12x,
+     data-depois-avista = linha do valor à vista depois da troca. */
   document.querySelectorAll("[data-ate]").forEach(function(el){
     if(hoje>dia(el.getAttribute("data-ate"))){
-      el.querySelector(".preco").textContent=el.getAttribute("data-depois");
-      var s=el.querySelector("s"),a=el.querySelector(".ate");
-      if(s)s.remove();
-      if(a)a.textContent="em até 12x";
+      var p=el.querySelector(".preco"),a=el.querySelector(".ate"),v=el.getAttribute("data-depois-avista");
+      p.textContent=" "+el.getAttribute("data-depois");
+      var sm=document.createElement("small");sm.textContent="12x de";p.insertBefore(sm,p.firstChild);
+      if(a&&v)a.textContent=v;
     }
   });
 

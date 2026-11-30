@@ -19,7 +19,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Public+Sans:wght@600;700&display=swap">
 <!--
   PÁGINA DE VENDAS DO "OAB 1ª FASE EM 100 DIAS" (49º Exame de Ordem, FGV). Cor do produto: verde-garrafa #1C3A2E (GB, 19/11/2026).
-  Preço: de R$ 297 por R$ 197 até 10/01/2027 (GB, 19/11/2026). Estrutura: PROPOSTA-PAGINA-100-DIAS.md, princípios da página Férias.
+  Preço: de R$ 297 por R$ 197 até 10/01/2027 (GB, 19/11/2026). Parcela (30/11/2026): 12x de R$ 20,37 no checkout (com juros da Kiwify),
+  mostrada antes do total; se o preço mudar, conferir a nova parcela e trocar nos botões, no topo, na oferta, na barra e na amostra. Estrutura: PROPOSTA-PAGINA-100-DIAS.md, princípios da página Férias.
   CHECKOUT: variável CHECKOUT no script do fim. Fatos: mapa/oab-48/cronograma.json (a100: 11/01 a 08/05/2027, 86 dias de 3 temas e
   14 de retomada); imagens de producao/OAB-Semana1-100-dias.pdf e producao/dias/a100/OA-001.pdf (regerar se o PDF mudar).
 -->
@@ -109,6 +110,8 @@ dialog.zoom .fechar{position:fixed;top:12px;right:14px;width:44px;height:44px;bo
 .oferta .valor{display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:34px}
 .oferta .valor s{font-family:var(--sans);color:var(--suave);font-size:20px}
 .oferta .valor .preco{font-size:56px;line-height:1}
+.oferta .preco small{font-size:.42em;margin-right:6px;vertical-align:.35em}
+.oferta .avista{margin-top:8px;font-family:var(--sans);font-size:15.5px;color:var(--suave)}
 .oferta .acao{display:flex;justify-content:center;margin-top:22px}
 .oferta .btn{font-size:17px;padding:17px 34px}
 
@@ -251,10 +254,10 @@ fbq('track','ViewContent',{content_name:'OAB 100 dias · página de vendas'});
   </div>
   <div class="faixa-capa"><div class="capa"><img src="amostra/capa.webp" alt="Capa da Semana 1 do OAB 1ª fase em 100 dias" width="1100" height="1556" fetchpriority="high"></div></div>
   <div class="w">
-    <div class="acao"><a class="btn" data-comprar data-local="topo" href="#oferta" id="cta1">Quero o plano por R$ 197</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
+    <div class="acao"><a class="btn" data-comprar data-local="topo" href="#oferta" id="cta1">Quero o plano por 12x de R$ 20,37</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
     <p class="faltam-linha" data-faltam="2027-05-09" hidden><span></span></p>
     <p class="quando">São cem dias de estudo até a véspera da objetiva, prevista para 9 de maio, e você começa no dia da compra. São cerca de duas horas e meia por dia, de segunda a sábado.</p>
-    <p class="discreto">Um PDF por semana · Semana 1, cartões de revisão e 2 bônus liberados na compra · 7 dias depois, as semanas que já estiverem prontas</p>
+    <p class="discreto">12x de R$ 20,37 ou R$ 197 à vista · Um PDF por semana · Semana 1, cartões de revisão e 2 bônus liberados na compra · 7 dias depois, as semanas que já estiverem prontas</p>
     <p class="discreto bcron-linha" data-bonus-linha hidden>Bônus: cronograma personalizado para 10 compradores (<span>restam 10</span>)</p>
   </div>
 </div>
@@ -345,7 +348,7 @@ fbq('track','ViewContent',{content_name:'OAB 100 dias · página de vendas'});
     <p class="bcron-fim">As vagas do bônus deste material se encerraram.</p>
     <p class="bcron-nota">O link da anamnese chega com a sua compra. As vagas vão para os 10 primeiros que a enviarem, em até 7 dias após a compra. Entrega em até 5 dias úteis. Sem acompanhamento: é o seu plano, para executar.</p>
   </aside>
-  <div class="valor"><s>R$ 297</s><span class="preco">R$ 197</span></div>
+  <div class="valor"><span class="preco"><small>12x de</small> R$ 20,37</span></div><p class="avista">ou R$ 197 à vista (de <s>R$ 297</s>) no Pix, cartão ou boleto</p>
   <div class="acao"><a class="btn" data-comprar data-local="oferta" href="#oferta">Comprar o plano de 100 dias</a></div>
   <p class="discreto">Preço de lançamento até 10/01/2027 · Semana 1, cartões e 2 bônus na compra · 7 dias depois, as semanas já prontas, e as seguintes à medida que ficam prontas</p>
 </div></section>
@@ -355,11 +358,11 @@ fbq('track','ViewContent',{content_name:'OAB 100 dias · página de vendas'});
   <p class="nota">Escrevi cada página para quem quer estudar o edital inteiro sem perder tempo com o que não decide questão. Comece pelo Dia 1 e veja se o jeito de estudar serve para você.</p>
   <p class="assina">Gullit Belo · @mentoriagb</p>
   <p class="quem">Quase vinte aprovações em concursos de tribunais (estaduais, federais, do trabalho e eleitorais), do Ministério Público, da AGU, do INSS e de universidades, além da OAB. Hoje sou servidor no TRT.</p>
-  <div class="acao"><a class="btn" data-comprar data-local="final" href="#oferta">Quero o plano por R$ 197</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
+  <div class="acao"><a class="btn" data-comprar data-local="final" href="#oferta">Quero o plano por 12x de R$ 20,37</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
 </div></section>
 </main>
 
-<div class="barra" id="barra"><p>OAB 1ª fase em 100 dias<span class="preco">de R$ 297 por R$ 197</span></p><a class="btn" data-comprar data-local="barra" href="#oferta">Comprar</a></div>
+<div class="barra" id="barra"><p>OAB 1ª fase em 100 dias<span class="preco">12x de R$ 20,37 ou R$ 197</span></p><a class="btn" data-comprar data-local="barra" href="#oferta">Comprar</a></div>
 
 <footer><div class="w"><span>Material independente, sem vínculo com o Conselho Federal da OAB ou com a FGV.</span><span><a href="../">@mentoriagb</a> · <a href="../privacidade/">Privacidade</a></span></div></footer>
 
