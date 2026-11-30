@@ -199,6 +199,29 @@ footer .w{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wra
 @media (max-width:560px){.bcron{padding:18px 16px 16px}.bcron .sc{font-size:12px;letter-spacing:.12em}.bcron h3{font-size:26px}.bcron-txt{font-size:17.5px}}
 .autor-selo{display:inline-block;margin:14px auto 0;padding:10px 16px;background:var(--tinta);color:#fff;font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.45;border-left:6px solid var(--ouro);max-width:620px}
 .autor-selo b{color:var(--ouro)}
+/* cadastro do Dia 1 grátis (janela aberta pelos botões "Ler o Dia 1 grátis"; ver o script CAPTURA no fim) */
+dialog.cad{border:0;padding:0;width:min(92vw,480px);max-height:94vh;overflow:auto;background:var(--papel);color:var(--texto);border-top:5px solid var(--tinta)}
+dialog.cad::backdrop{background:rgba(10,66,57,.88)}
+.cad .in{position:relative;padding:28px 24px 24px}
+.cad .sc{display:block;font-size:12.5px;color:var(--tinta)}
+.cad h2{font-size:34px;line-height:1.05;margin-top:6px;padding-right:30px}
+.cad .sub{font-size:18px;line-height:1.4;color:var(--suave);margin-top:8px}
+.cad form{display:grid;gap:14px;margin-top:20px}
+.cad label{display:grid;gap:5px;font-family:var(--sans);font-size:14px;font-weight:600}
+.cad .op{font-weight:600;color:var(--suave)}
+.cad input[type=text],.cad input[type=email],.cad input[type=tel]{width:100%;font:400 19px/1.3 var(--serif);color:var(--texto);padding:11px 12px;background:#fff;border:1px solid #BDB6A4;border-radius:0}
+.cad input:focus{outline:3px solid var(--ouro);outline-offset:0;border-color:var(--tinta)}
+.cad label.ok{display:flex;gap:10px;align-items:flex-start;font:400 16px/1.4 var(--serif)}
+.cad label.ok input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--tinta)}
+.cad .msg{font-family:var(--sans);font-size:14px;font-weight:600;color:#9B2C1F}
+.cad .msg[hidden],.cad [hidden]{display:none}
+.cad .btn{width:100%}
+.cad .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cad .nota{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--suave);text-align:center}
+.cad .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;color:var(--tinta);font-size:26px;line-height:1;cursor:pointer}
+.cad-fim .sub mark{background:linear-gradient(transparent 55%,var(--ouro) 55%);padding:0 2px}
+.cad-fim .btn{margin-top:20px}
+@media (max-width:560px){.cad .in{padding:24px 18px 20px}.cad h2{font-size:30px}}
 </style>
 <!-- Meta Pixel + repasse de UTM, como nas outras páginas do site -->
 <script>
@@ -217,7 +240,7 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
 
 <header class="topo"><div class="w">
   <a class="marca" href="../"><b>GB</b><span class="sc">Mentoria Gullit Belo</span></a>
-  <nav><a data-origem href="amostra/">Dia 1 grátis</a></nav>
+  <nav><a data-origem data-amostra data-local="menu" href="amostra/">Dia 1 grátis</a></nav>
 </div><div class="filete"></div></header>
 
 <main>
@@ -232,7 +255,7 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
   </div>
   <div class="faixa"><div class="pagina"><img src="amostra/d01-07.jpg" alt="Página do Dia 1 sobre usurpação de função, resistência, desobediência e desacato, com quadros e o artigo anotado" width="1100" height="1555" fetchpriority="high"></div></div>
   <div class="w">
-    <div class="acao"><a class="btn" data-comprar data-local="topo" href="https://pay.kiwify.com.br/NeJXdEi" id="cta1">Quero o material por 12x de R$ 15,20</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
+    <div class="acao"><a class="btn" data-comprar data-local="topo" href="https://pay.kiwify.com.br/NeJXdEi" id="cta1">Quero o material por 12x de R$ 15,20</a><a class="btn vazado" data-origem data-amostra data-local="topo" href="amostra/">Ler o Dia 1 grátis</a></div>
     <p class="agora"><mark>12x de R$ 15,20</mark> no cartão ou R$ 147 à vista, até 10/12, último dia de inscrição. Depois, R$ 247.</p>
     <p class="faltam-linha" data-faltam="2027-03-14" hidden><span></span></p>
     <p class="quando">Prova prevista para 14 de março de 2027: 70 questões objetivas e 2 discursivas no mesmo dia.</p>
@@ -305,7 +328,7 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
   <p class="nota">Escrevi o material para quem trabalha e tem umas duas horas por dia. Leia o Dia 1 inteiro e veja se o jeito de estudar serve para você.</p>
   <p class="assina">Gullit Belo · @mentoriagb</p>
   <p class="quem">Aprovado para Oficial de Justiça (TJ) e para Analista Judiciário, Área Judiciária, Especialidade Execução de Mandados, além de outros concursos de tribunais, do MP e da AGU. Hoje sou servidor no TRT.</p>
-  <div class="acao"><a class="btn" data-comprar data-local="final" href="https://pay.kiwify.com.br/NeJXdEi">Quero o material por 12x de R$ 15,20</a><a class="btn vazado" data-origem href="amostra/">Ler o Dia 1 grátis</a></div>
+  <div class="acao"><a class="btn" data-comprar data-local="final" href="https://pay.kiwify.com.br/NeJXdEi">Quero o material por 12x de R$ 15,20</a><a class="btn vazado" data-origem data-amostra data-local="final" href="amostra/">Ler o Dia 1 grátis</a></div>
 </div></section>
 </main>
 
@@ -314,6 +337,31 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
 <footer><div class="w"><span>Material independente, sem vínculo com o TJSP ou com a Vunesp.</span><span><a href="../">@mentoriagb</a> · <a href="../privacidade/">Privacidade</a></span></div></footer>
 
 <dialog class="zoom" id="zoom"><button class="fechar" type="button" aria-label="Fechar">×</button><img alt=""></dialog>
+
+<dialog class="cad" id="dia1" aria-labelledby="dia1-t"><div class="in">
+  <button class="x" type="button" aria-label="Fechar" data-fechar>×</button>
+  <div class="cad-form">
+    <span class="sc">Dia 1 grátis</span>
+    <h2 id="dia1-t">Receba o Dia 1 inteiro</h2>
+    <p class="sub">As 13 páginas do primeiro dia, em PDF no seu e-mail. Você também pode ler aqui mesmo, logo depois.</p>
+    <form novalidate>
+      <label>Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Seu e-mail<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label><span>WhatsApp <span class="op">(opcional)</span></span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(DDD) 9 0000-0000"></label>
+      <label class="hp" aria-hidden="true">Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="ok"><input type="checkbox" name="aceite" required><span>Aceito receber o Dia 1 e e-mails sobre o TJSP dia a dia. Posso sair da lista quando quiser. <a href="../privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+      <p class="msg" role="alert" hidden></p>
+      <button class="btn" type="submit">Quero o Dia 1</button>
+      <p class="nota">Sem custo. Cada e-mail tem o link para sair.</p>
+    </form>
+  </div>
+  <div class="cad-fim" hidden>
+    <span class="sc">Pronto</span>
+    <h2>O Dia 1 está a caminho do seu e-mail</h2>
+    <p class="sub">Se não aparecer em alguns minutos, olhe a aba Promoções ou o spam. Se quiser, <mark>comece agora</mark>, aqui mesmo:</p>
+    <a class="btn" data-origem href="amostra/">Abrir o Dia 1</a>
+  </div>
+</div></dialog>
 
 <script src="../bonus/vagas.js"></script>
 <script>
@@ -380,6 +428,66 @@ var CHECKOUT="https://pay.kiwify.com.br/NeJXdEi";
 document.querySelectorAll("[data-faltam]").forEach(function(el){var p=el.getAttribute("data-faltam").split("-");
 var n=Math.ceil((new Date(+p[0],+p[1]-1,+p[2])-hoje)/864e5);if(n<1)return;
 el.querySelector("span").innerHTML=n===1?"<b>amanhã</b> é a prova":"faltam <b>"+n+"</b> dias para a prova";el.hidden=false;});})();
+</script>
+<script>
+/* ====== CAPTURA DO DIA 1 GRÁTIS (aprovada por GB em 30/11/2026) ======
+   SCRIPT_URL: endereço do app da web do Apps Script que grava a planilha e manda os e-mails
+   (MATERIAIS - CONCURSOS/tjsp-oficial/captura-amostra/LEIA-ME.md). Termina em /exec.
+   Enquanto for o marcador, nada muda: "Ler o Dia 1 grátis" vai direto para amostra/.
+   Com o endereço, os botões com data-amostra abrem o cadastro; depois do envio, o Dia 1 abre aqui.
+   amostra/ continua aberta por link direto. Quem já se cadastrou neste navegador vai direto. */
+var SCRIPT_URL="COLE_AQUI_O_ENDERECO_DO_APP";
+
+(function(){
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SCRIPT_URL))return;
+  var dlg=document.getElementById("dia1");
+  if(!dlg||!dlg.showModal)return;
+  var f=dlg.querySelector("form"),msg=f.querySelector(".msg"),blocoForm=dlg.querySelector(".cad-form"),fim=dlg.querySelector(".cad-fim");
+  var local="",CHAVE="tjsp-dia1";
+  function ja(){try{return localStorage.getItem(CHAVE)==="1"}catch(e){return false}}
+  function abrir(l){
+    local=l||"";dlg.showModal();
+    if(window.fbq)fbq("trackCustom","AbriuCadastroDia1",{local:local});
+    setTimeout(function(){if(!fim.hidden)return;f.nome.focus()},50);
+  }
+  document.querySelectorAll("a[data-amostra]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      if(ja()||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+      e.preventDefault();abrir(a.getAttribute("data-local"));
+    });
+  });
+  dlg.addEventListener("click",function(e){if(e.target===dlg||e.target.hasAttribute("data-fechar"))dlg.close()});
+  if(location.hash==="#dia1"&&!ja())abrir("link");
+
+  function origem(){
+    var q=new URLSearchParams(location.search),partes=["tjsp"+(local?" · "+local:"")];
+    ["utm_source","utm_medium","utm_campaign","utm_content","src"].forEach(function(k){if(q.get(k))partes.push(k+"="+q.get(k))});
+    if(document.referrer&&document.referrer.indexOf(location.host)<0)partes.push("veio de "+document.referrer.split("?")[0]);
+    return partes.join(" · ");
+  }
+  function erro(t,campo){msg.textContent=t;msg.hidden=false;if(campo)campo.focus()}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nome=f.nome.value.trim(),email=f.email.value.trim();
+    if(nome.length<2)return erro("Escreva o seu nome.",f.nome);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return erro("Confira o e-mail: é por ele que o Dia 1 vai chegar.",f.email);
+    if(!f.aceite.checked)return erro("Para receber, marque que aceita os e-mails.",f.aceite);
+    msg.hidden=true;
+    var b=f.querySelector("button[type=submit]");b.disabled=true;b.textContent="Enviando…";
+    var d=new URLSearchParams();
+    d.append("nome",nome);d.append("email",email.toLowerCase());d.append("whatsapp",f.whatsapp.value.trim());
+    d.append("aceite","sim");d.append("origem",origem());d.append("site",f.site.value);
+    var feito=false;
+    function liberar(){
+      if(feito)return;feito=true;
+      try{localStorage.setItem(CHAVE,"1")}catch(e){}
+      if(window.fbq)fbq("track","Lead",{content_name:"TJSP Dia 1 grátis"});
+      blocoForm.hidden=true;fim.hidden=false;fim.querySelector(".btn").focus();
+    }
+    fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:d}).then(liberar,liberar);
+    setTimeout(liberar,8000);
+  });
+})();
 </script>
 </body>
 </html>
