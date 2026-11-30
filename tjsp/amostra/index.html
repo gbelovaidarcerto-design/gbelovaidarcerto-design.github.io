@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Public+Sans:wght@600;700&display=swap">
 <!-- Amostra do Dia 1: as 13 páginas de MATERIAIS - CONCURSOS/tjsp-oficial/producao/TJSP-Dia1-AMOSTRA.pdf (regerar as imagens se o PDF mudar).
-     Preço: R$ 147 até 10/12/2026; em 11/12 trocar para R$ 247 e tirar "até 10/12". -->
+     Preço: R$ 147 até 10/12/2026 (12x de R$ 15,20 no cartão); em 11/12 trocar para R$ 247, conferir a nova parcela no checkout e tirar "até 10/12". -->
 <style>
 :root{
   color-scheme:light;
@@ -43,6 +43,8 @@ mark{background:var(--ouro);color:var(--texto);padding:0 .12em}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:17px;text-decoration:none;background:var(--tinta);color:#fff;padding:17px 34px;border:2px solid var(--tinta);border-radius:0}
 .btn:hover{background:var(--escuro);border-color:var(--escuro)}
 .preco{font-family:var(--sans);font-weight:700;font-variant-numeric:tabular-nums;font-size:56px;line-height:1;display:block;margin-top:24px}
+.preco small{font-size:.42em;margin-right:6px;vertical-align:.35em}
+.avista{margin-top:8px;font-family:var(--sans);font-size:15.5px;color:var(--suave)}
 .abre{text-align:center;padding-block:44px 0}
 .abre h1{font-size:clamp(46px,8vw,96px);line-height:1;margin-top:12px}
 .abre .dor{font-size:clamp(21px,2.4vw,27px);line-height:1.4;font-style:italic;max-width:740px;margin:22px auto 0}
@@ -111,7 +113,8 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 <section class="fim"><div class="w">
   <h2>Assim é cada dia até a prova</h2>
-  <span class="preco">R$ 147</span>
+  <span class="preco"><small>12x de</small> R$ 15,20</span>
+  <p class="avista">ou R$ 147 à vista no Pix, cartão ou boleto</p>
   <p class="depois"><mark>até 10/12</mark>, fim das inscrições. Depois, R$ 247.</p>
   <div class="acao"><a class="btn" data-origem href="../#oferta">Ver o material e comprar</a></div>
   <p class="discreto">De segunda a sábado · semana nova toda segunda</p>
