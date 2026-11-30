@@ -3,3 +3,4 @@ Disallow: /presentes/
 Disallow: /anamnese/
 Disallow: /anamnese-medicina/
 Disallow: /bonus/
+Disallow: /tjsp/amostra/pdf/
