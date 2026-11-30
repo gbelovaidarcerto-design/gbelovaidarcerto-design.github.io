@@ -97,6 +97,8 @@ dialog.zoom .fechar{position:fixed;top:12px;right:14px;width:44px;height:44px;bo
 .oferta .valor{display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:34px}
 .oferta .valor s{font-family:var(--sans);color:var(--suave);font-size:20px}
 .oferta .valor .preco{font-size:56px;line-height:1}
+.oferta .preco small{font-size:.42em;margin-right:6px;vertical-align:.35em}
+.oferta .avista{margin-top:8px;font-family:var(--sans);font-size:15.5px;color:var(--suave)}
 .oferta .acao{display:flex;justify-content:center;margin-top:22px}
 .oferta .btn{font-size:17px;padding:17px 34px}
 
@@ -187,7 +189,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 <section class="fim" style="margin-top:56px"><div class="w">
   <h2>O plano completo tem 30 dias</h2>
-  <div class="oferta" style="padding:0"><div class="valor"><s>R$ 197</s><span class="preco">R$ 147</span></div></div>
+  <div class="oferta" style="padding:0"><div class="valor"><span class="preco"><small>12x de</small> R$ 15,20</span></div><p class="avista">ou R$ 147 à vista (de <s>R$ 197</s>) no Pix, cartão ou boleto</p></div>
   <div class="acao"><a class="btn" data-origem href="../#oferta">Ver o plano e comprar</a></div>
   <p class="discreto">Um PDF por semana · Semana 1 liberada na compra</p>
 </div></section>

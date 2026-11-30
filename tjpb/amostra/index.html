@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317505E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23ffffff' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Public+Sans:wght@600;700&display=swap">
-<!-- Amostra do Dia 1 do TJPB dia a dia (Analista Judiciário, Área Judiciária). CSS da oab-30dias/amostra, cores de tjpb/index.html (petróleo). Preço: R$ 147 até 18/11/2026, R$ 247 depois; o script do fim troca sozinho a partir de 19/11. -->
+<!-- Amostra do Dia 1 do TJPB dia a dia (Analista Judiciário, Área Judiciária). CSS da oab-30dias/amostra, cores de tjpb/index.html (petróleo). Preço: R$ 247 desde 19/11/2026, fixo no HTML (o script de troca por data saiu em 30/11); 12x de R$ 25,55 no checkout. Se o preço mudar, trocar a parcela junto. -->
 <style>
 :root{
   color-scheme:light;
@@ -75,6 +75,7 @@ s{text-decoration-color:var(--vermelho);text-decoration-thickness:2px}
 .fim .valor s{font-family:var(--sans);color:var(--suave);font-size:20px}
 .fim .valor .preco{font-size:56px;line-height:1}
 .fim .valor small{flex-basis:100%;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--suave)}
+.fim .valor .preco small{flex-basis:auto;font-size:.42em;font-weight:700;color:inherit;margin-right:6px;vertical-align:.35em}
 .fim .acao{margin-top:24px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .fim .acao .btn{font-size:17px;padding:17px 34px}
 
@@ -144,17 +145,11 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="fim" id="fim"><div class="w">
   <h2>Gostou do jeito de explicar?</h2>
   <p class="nota">O material completo tem 66 dias de estudo, de segunda a sábado, para os 177 temas do edital, com treino no padrão da FGV e um estudo de caso por dia até a reta final, num PDF por semana.</p>
-  <div class="valor"><s class="lanc">R$ 247</s><span class="preco pr">R$ 147</span><small><span class="lanc">até 18/11, depois R$ 247 · </span>em até 12x no cartão</small></div>
+  <div class="valor"><span class="preco"><small>12x de</small> R$ 25,55</span><small>ou R$ 247 à vista no Pix, cartão ou boleto</small></div>
   <div class="acao"><a class="btn" data-origem href="../#oferta">Ver o material e comprar</a></div>
   <p class="discreto">11 PDFs, um por segunda, de 09/11 a 18/01 · 177 temas</p>
 </div></section>
 </main>
 <footer><div class="w"><span>Material independente, sem vínculo com o Tribunal de Justiça do Estado da Paraíba ou com a Fundação Getulio Vargas. Os dados do concurso seguem o Edital nº 01/2026 e suas retificações.</span><nav><a data-origem href="../">TJPB dia a dia, Analista</a><a href="../../editais/">Materiais por edital</a><a href="https://www.instagram.com/mentoriagb/">@mentoriagb</a><a href="../../privacidade/">Privacidade</a></nav></div></footer>
-<script>
-/* Preço: até 18/11/2026, R$ 147 (de R$ 247). A partir de 19/11, R$ 247 e somem as linhas de lançamento. */
-(function(){var hoje=new Date(new Date().toDateString()),FIM=new Date(2026,10,18);
-if(hoje>FIM){document.querySelectorAll(".lanc").forEach(function(e){e.style.display="none"});
-document.querySelectorAll(".pr").forEach(function(e){e.textContent=e.textContent.replace("147","247")});}})();
-</script>
 </body>
 </html>
