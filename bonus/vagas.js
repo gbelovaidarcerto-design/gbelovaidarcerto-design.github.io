@@ -24,6 +24,6 @@ window.BONUS = {
     dpepb: 9,
     'dpepb-analista': 10,
     'oab-100dias': 10,
-    tjsp: 10
+    tjsp: 9
   }
 };
