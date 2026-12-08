@@ -21,7 +21,7 @@ window.BONUS = {
     tjpb: 10,
     trt8: 10,
     trt4: 10,
-    dpepb: 9,
+    dpepb: 8,
     'dpepb-analista': 10,
     'oab-100dias': 10,
     tjsp: 8
