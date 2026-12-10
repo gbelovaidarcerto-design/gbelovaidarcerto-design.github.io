@@ -167,7 +167,10 @@ const MATERIAIS = {
   dpepb: { nome: 'DPE-PB dia a dia, Técnico', cor: '#4A2C6B', prova: '28/02/2027 (prevista)', disc: [
     'Língua Portuguesa', 'Legislação da Defensoria (LC 80/1994 e leis da Paraíba)', 'Direito Constitucional', 'Direito Administrativo', 'Administração Pública', 'Direitos Humanos', 'Direito do Consumidor', 'Grupos vulneráveis (criança, idoso, pessoa com deficiência, mulher, pessoa em situação de rua)'] },
   'dpepb-analista': { nome: 'DPE-PB dia a dia, Analista', cor: '#4A5A1C', prova: '28/02/2027 (prevista)', disc: [
-    'Língua Portuguesa', 'Legislação da Defensoria (LC 80/1994 e leis da Paraíba)', 'Direito Constitucional', 'Direito Administrativo', 'Direito Civil', 'Direito do Consumidor', 'Direito Processual Civil', 'Direito Penal', 'Direito Processual Penal', 'Direitos Humanos', 'Grupos vulneráveis (criança, idoso, pessoa com deficiência, mulher, pessoa em situação de rua)', 'Redação (discursiva)'] }
+    'Língua Portuguesa', 'Legislação da Defensoria (LC 80/1994 e leis da Paraíba)', 'Direito Constitucional', 'Direito Administrativo', 'Direito Civil', 'Direito do Consumidor', 'Direito Processual Civil', 'Direito Penal', 'Direito Processual Penal', 'Direitos Humanos', 'Grupos vulneráveis (criança, idoso, pessoa com deficiência, mulher, pessoa em situação de rua)', 'Redação (discursiva)'] },
+  extremoz: { nome: 'Extremoz dia a dia, Professor', cor: '#2D5B5A', prova: '28/02/2027', vagasTotal: 20, cargos: {
+    'Educação Infantil': ['Língua Portuguesa', 'Noções de Informática', 'Conhecimentos Gerais e do Município de Extremoz/RN', 'Conhecimentos Específicos do Cargo (Educação Infantil)', 'Discursiva'],
+    'Anos Iniciais do Ensino Fundamental': ['Língua Portuguesa', 'Noções de Informática', 'Conhecimentos Gerais e do Município de Extremoz/RN', 'Conhecimentos Específicos do Cargo (Anos Iniciais)', 'Discursiva'] } }
 };
 const COR_PADRAO = '#1F3F99';
 const codigoDe = nome => Object.keys(MATERIAIS).find(k => MATERIAIS[k].nome === nome);
@@ -185,7 +188,7 @@ const jaComecou = d => d.ja_comecou === 'Já comecei';
    quando a resposta muda; "porque" é a linha "Por que pergunto". */
 const DOMINIO = ['Nunca estudei', 'Fraco(a)', 'Razoável', 'Bem'];
 const CARTA = d => { const m = mat(d); return `<div class="carta"><p>${m ? `Obrigado pela sua compra do ${esc(m.nome)}.` : 'Obrigado pela sua compra.'} Este bônus é um presente para quem confiou no meu material, e eu quero que ele sirva de verdade para a sua vida.</p><p>Eu mesmo vou ler cada resposta sua. Com elas, monto o seu <b>diagnóstico</b> (uma página, com o que vi na sua rotina e na sua base) e o seu <b>cronograma personalizado em PDF</b>: os dias do material no seu calendário real, até a prova, nos horários que você tem de fato, com as revisões no fim do dia, no fim da semana e um mês depois, e com as questões e os simulados no lugar certo. O domingo fica livre: é o Dia do Senhor, e nele não estudamos.</p><p>Leva cerca de 15 minutos. Responda pela rotina real, e não pela ideal. Se não souber alguma coisa, deixe em branco.</p><p class="assina">Gullit Belo</p></div>`; };
-const REGRAS = '<p><b>Como funciona o bônus</b></p><ul><li>As 10 vagas vão para os primeiros compradores que enviarem esta anamnese (no TRT 8 e no TRT 4, os dois cargos somados). Ao enviar, confiro a sua compra pelo e-mail e confirmo a vaga.</li><li>Responda em até 7 dias depois de receber este link.</li><li>Eu entrego o diagnóstico e o cronograma em até 5 dias úteis depois de receber a anamnese.</li><li>O bônus não inclui acompanhamento, encontros nem correção de peças ou redações.</li></ul>';
+const REGRAS = d => `<p><b>Como funciona o bônus</b></p><ul><li>As ${(mat(d) && mat(d).vagasTotal) || 10} vagas vão para os primeiros compradores que enviarem esta anamnese (no TRT 8, no TRT 4 e no Extremoz, os dois cargos somados). Ao enviar, confiro a sua compra pelo e-mail e confirmo a vaga.</li><li>Responda em até 7 dias depois de receber este link.</li><li>Eu entrego o diagnóstico e o cronograma em até 5 dias úteis depois de receber a anamnese.</li><li>O bônus não inclui acompanhamento, encontros nem correção de peças ou redações.</li></ul>`;
 const ETAPAS = [
   { id: 'abertura', titulo: 'O seu cronograma', intro: '', campos: [
     { tipo: 'aviso', classe: 'sem-caixa', html: CARTA },
@@ -194,7 +197,7 @@ const ETAPAS = [
     { id: 'como_chamar', tipo: 'texto', rotulo: 'Como prefere ser chamado(a)?' },
     { id: 'email_compra', tipo: 'email', rotulo: 'E-mail da compra', ajuda: 'O e-mail usado na compra, para eu conferir a sua vaga.' },
     { id: 'material', tipo: 'escolha', controla: true, rotulo: 'Qual material você comprou?', opcoes: Object.values(MATERIAIS).map(m => m.nome) },
-    { id: 'cargo', se: temCargo, tipo: 'escolha', controla: true, rotulo: 'Qual cargo?', porque: 'O material de cada cargo tem dias e disciplinas diferentes.', opcoes: [ANALISTA, TECNICO] },
+    { id: 'cargo', se: temCargo, tipo: 'escolha', controla: true, rotulo: 'Qual cargo?', porque: 'O material de cada cargo tem dias e disciplinas diferentes.', opcoes: d => { const m = mat(d); return m && m.cargos ? Object.keys(m.cargos) : [ANALISTA, TECNICO]; } },
     { id: 'consentimento', tipo: 'checks', rotulo: 'Autorizações', ajuda: 'Algumas perguntas tratam de saúde, sono e fé. A lei de proteção de dados chama isso de dados sensíveis e pede uma autorização própria.', itens: [
       'Autorizo o uso destas respostas só para preparar o meu diagnóstico e o meu cronograma do bônus com Gullit Belo. Elas não serão compartilhadas, e posso pedir a exclusão quando quiser.',
       'Autorizo também as respostas sobre saúde, sono, ansiedade e fé, para a mesma finalidade.'
@@ -306,7 +309,7 @@ function campoHtml(c) {
       return `<div class="campo"><label for="${c.id}">${esc(txt(c.rotulo))}${extras(c)}</label><textarea id="${c.id}" data-id="${c.id}">${esc(v)}</textarea></div>`;
     case 'escolha': case 'varias': {
       const multi = c.tipo === 'varias';
-      return `<div class="campo" role="group" aria-labelledby="r-${c.id}">${rotuloHtml(c)}<div class="opcoes">${c.opcoes.map(o => {
+      return `<div class="campo" role="group" aria-labelledby="r-${c.id}">${rotuloHtml(c)}<div class="opcoes">${txt(c.opcoes).map(o => {
         const marc = multi ? (v || []).includes(o) : v === o;
         return `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${c.id}" data-id="${c.id}" data-multi="${multi}"${ctl} value="${esc(o)}" ${marc ? 'checked' : ''}><span>${esc(o)}</span></label>`;
       }).join('')}</div></div>`;
