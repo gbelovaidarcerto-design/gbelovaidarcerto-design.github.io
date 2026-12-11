@@ -480,7 +480,9 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
     var n=Number(v[el.getAttribute("data-bonus-vagas")]);
     if(!isFinite(n)||n<1)return;
     n=Math.min(10,Math.floor(n));
-    el.textContent="Bônus: cronograma personalizado · "+(n===1?"resta 1":"restam "+n)+" de 10 vagas";
+    var k=el.getAttribute("data-bonus-vagas");
+    /* TJSP sem número de vagas (GB, 11/12/2026) */
+    el.textContent="Bônus: cronograma personalizado · "+(k==="tjsp"?"ainda há vagas":(n===1?"resta 1":"restam "+n)+" de 10 vagas");
     el.hidden=false;algum=true;
   });
   if(algum)document.querySelectorAll("[data-bonus-geral]").forEach(function(el){el.hidden=false});

@@ -260,7 +260,7 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
     <p class="faltam-linha" data-faltam="2027-03-14" hidden><span></span></p>
     <p class="quando">Prova prevista para 14 de março de 2027: 70 questões objetivas e 2 discursivas no mesmo dia.</p>
     <p class="discreto">De segunda a sábado, domingo livre · semana nova toda segunda</p>
-    <p class="discreto bcron-linha" data-bonus-linha hidden>Bônus para os 10 primeiros compradores: cronograma personalizado (<span>restam 10</span>)</p>
+    <p class="discreto bcron-linha" data-bonus-linha hidden>Bônus para os primeiros compradores: cronograma personalizado (<span>ainda há vagas</span>)</p>
   </div>
 </div>
 
@@ -307,15 +307,15 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
     <li><b>Artigos que a Vunesp mais cobra</b> e <b>Iscas da Vunesp</b> · bônus</li>
     <li><b>Inteligência Vunesp</b> e <b>Guia da prova</b> · bônus</li>
     <li><b>Premonitório</b> no fim de fevereiro · bônus</li>
-    <li><b>Cronograma personalizado</b> para os 10 primeiros compradores · bônus</li>
+    <li><b>Cronograma personalizado</b> para os primeiros compradores · bônus</li>
   </ul>
-  <aside class="bcron" data-bonus aria-label="Bônus para os 10 primeiros compradores">
-    <span class="sc">Bônus para os 10 primeiros</span>
+  <aside class="bcron" data-bonus aria-label="Bônus para os primeiros compradores">
+    <span class="sc">Bônus para os primeiros compradores</span>
     <h3>Cronograma personalizado</h3>
     <p class="bcron-txt">Você responde uma anamnese curta e recebe um diagnóstico e <mark>um cronograma feito para a sua rotina</mark>, com este material distribuído até a prova, as revisões e o domingo livre.</p>
-    <p class="bcron-vagas" hidden><b>Restam 10 de 10 vagas</b><span class="bcron-pips" aria-hidden="true"></span></p>
+    <p class="bcron-vagas" hidden><b>Ainda há vagas</b></p>
     <p class="bcron-fim">As vagas do bônus deste material se encerraram.</p>
-    <p class="bcron-nota">O link da anamnese chega com a sua compra. As vagas vão para os 10 primeiros que a enviarem, em até 7 dias após a compra. Entrega em até 5 dias úteis. Sem acompanhamento: é o seu plano, para executar.</p>
+    <p class="bcron-nota">O link da anamnese chega com a sua compra. As vagas vão para os primeiros que a enviarem, em até 7 dias após a compra. Entrega em até 5 dias úteis. Sem acompanhamento: é o seu plano, para executar.</p>
   </aside>
   <div class="valor"><span class="preco"><small>12x de</small> R$ 15,20</span><p class="avista">ou R$ 147 à vista no Pix, cartão ou boleto</p><p class="depois"><mark>7 dias de garantia</mark>: se não servir, devolvo o valor.</p></div>
   <div class="acao"><a class="btn" data-comprar data-local="oferta" href="https://pay.kiwify.com.br/NeJXdEi">Comprar o TJSP dia a dia</a></div>
@@ -370,18 +370,17 @@ fbq('track','ViewContent',{content_name:'TJSP dia a dia · página de vendas'});
 (function(){
   var b=window.BONUS,n=b&&b.vagas?Number(b.vagas["tjsp"]):NaN,ok=isFinite(n);
   if(ok)n=Math.max(0,Math.min(10,Math.floor(n)));
-  var txt=n===1?"Resta 1 de 10 vagas":"Restam "+n+" de 10 vagas";
+  var txt="Ainda há vagas"; /* GB, 11/12/2026: sem número de vagas no TJSP */
   document.querySelectorAll("[data-bonus]").forEach(function(el){
     if(!ok)return;
     if(n<1){el.classList.add("fechado");return}
-    var v=el.querySelector(".bcron-vagas"),p=v.querySelector(".bcron-pips");
+    var v=el.querySelector(".bcron-vagas");
     v.querySelector("b").textContent=txt;
-    for(var i=0;i<10;i++){var c=document.createElement("i");if(i<n)c.className="on";p.appendChild(c)}
     v.hidden=false;
   });
   document.querySelectorAll("[data-bonus-linha]").forEach(function(el){
     if(!ok||n<1)return;
-    el.querySelector("span").textContent=n===1?"resta 1":"restam "+n;
+    el.querySelector("span").textContent="ainda há vagas";
     el.hidden=false;
   });
 })();
