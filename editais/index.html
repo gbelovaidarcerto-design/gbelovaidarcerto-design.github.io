@@ -25,7 +25,7 @@
   A versão anterior (faixas de cor chapada) ficou no histórico do git.
   Material novo: copie um <article class="mat">, troque --c, imagem, textos, links e data-prova (AAAA-MM-DD).
   PARCELA: R$ 147 = 12x de R$ 15,20 · R$ 197 = 12x de R$ 20,37 · R$ 247 = 12x de R$ 25,55 · R$ 97 = 12x de R$ 10,03.
-  TJSP: R$ 147 até 10/12/2026, depois R$ 247 (o script troca sozinho: data-ate, data-depois, data-depois-avista).
+  TJSP: R$ 147 mantido depois de 10/12 por decisão de GB (11/12/2026), sem data; troca automática removida.
   Semana da Prova (R$ 47) aparece como complemento dentro do cartão do material da mesma prova.
 -->
 <style>
@@ -245,8 +245,8 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
           <li>Lei seca ativa, iscas da banca nomeadas e discursiva no modelo do edital</li>
           <li>Bônus: artigos mais cobrados, iscas por matéria, guia da prova e Inteligência Vunesp</li>
         </ul>
-        <div class="compra" data-ate="2026-12-10" data-depois="R$ 25,55" data-depois-avista="ou R$ 247 à vista">
-          <div><span class="preco"><small>12x de</small> R$ 15,20</span><p class="ate">ou R$ 147 à vista até 10/12</p><p class="bv" data-bonus-vagas="tjsp" hidden></p></div>
+        <div class="compra">
+          <div><span class="preco"><small>12x de</small> R$ 15,20</span><p class="ate">ou R$ 147 à vista</p><p class="bv" data-bonus-vagas="tjsp" hidden></p></div>
           <div class="botoes">
             <a class="btn" data-origem data-local="tjsp" href="../tjsp/?src=materiais">Ver o material</a>
             <a class="dia1" data-origem href="../tjsp/amostra/?src=materiais">Ler o Dia 1 grátis</a>
@@ -448,7 +448,7 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   var hoje=new Date(new Date().toDateString());
   function dia(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 
-  /* Preço com data de troca (hoje só o TJSP, R$ 147 até 10/12/2026). data-depois = parcela nova em 12x,
+  /* Preço com data de troca (hoje nenhum material usa; o TJSP ficou em R$ 147 sem data). data-depois = parcela nova em 12x,
      data-depois-avista = linha do valor à vista depois da troca. */
   document.querySelectorAll("[data-ate]").forEach(function(el){
     if(hoje>dia(el.getAttribute("data-ate"))){
