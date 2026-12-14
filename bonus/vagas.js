@@ -26,6 +26,6 @@ window.BONUS = {
     'oab-100dias': 10,
     tjsp: 7,
     'tjsp-escrevente': 10,
-    extremoz: 20
+    extremoz: 19
   }
 };
