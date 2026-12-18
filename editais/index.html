@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Materiais por prova · Mentoria Gullit Belo</title>
-<meta name="description" content="O material de estudo da sua prova, um dia de cada vez: TJSP, TJPB, DPE-PB, OAB, TRT 8, TRT 4 e PCPE. Cada um com o Dia 1 grátis para ler antes de comprar.">
+<meta name="description" content="O material de estudo da sua prova, um dia de cada vez: TJSP, TJPB, DPE-PB, TRT 23, OAB, TRT 8, TRT 4 e PCPE. Cada um com o Dia 1 grátis para ler antes de comprar.">
 <meta property="og:title" content="Materiais por prova · @mentoriagb">
 <meta property="og:description" content="TJSP, TJPB, DPE-PB e outras provas: o material da sua prova, um dia de cada vez. Leia o Dia 1 grátis de cada um.">
 <meta property="og:image" content="https://gbelovaidarcerto-design.github.io/og.jpg">
@@ -21,6 +21,7 @@
 <!--
   HUB "MATERIAIS POR PROVA" · v3 (09/12/2026, pedido de GB)
   Ordem fixa: TJSP, TJPB, DPE-PB (Técnico e Analista) e depois as demais provas. Não reordenar por data.
+  TRT 23 (17/12/2026): grupo próprio logo depois da DPE-PB, três cartões (.dupla.trio); vagas do bônus com data-bonus-total="20".
   Visual claro: fundo papel, cartões brancos, a cor de cada material só no filete, no rótulo e no botão.
   A versão anterior (faixas de cor chapada) ficou no histórico do git.
   Material novo: copie um <article class="mat">, troque --c, imagem, textos, links e data-prova (AAAA-MM-DD).
@@ -129,6 +130,12 @@ p{margin:0}
 .dupla .mat .botoes{min-width:0}
 .dupla .mat .comp{margin:0 22px 22px}
 
+/* TRT 23: três cartões lado a lado */
+.trio{grid-template-columns:repeat(3,1fr)}
+.trio .mat .in{display:block}
+.trio .mat .capa{float:right;width:96px;margin:0 0 10px 14px;transform:none}
+.trio .mat .pg,.trio .mat .itens,.trio .mat .compra{clear:both}
+@media (max-width:900px){.trio{grid-template-columns:1fr}}
 /* outras provas: compactas */
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .grade .mat .in{grid-template-columns:96px 1fr;gap:16px;padding:24px 20px 20px}
@@ -215,6 +222,7 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
       <li><a href="#tjpb" style="--c:#17505E">TJPB</a></li>
       <li><a href="#dpepb" style="--c:#4A2C6B">DPE-PB Técnico</a></li>
       <li><a href="#dpepb-analista" style="--c:#4A5A1C">DPE-PB Analista</a></li>
+      <li><a href="#trt23-analista" style="--c:#8C4A16">TRT 23</a></li>
       <li><a href="#outras" style="--c:#8A8E96">Outras provas</a></li>
     </ul>
   </div>
@@ -354,6 +362,86 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
           <div class="botoes">
             <a class="btn" data-origem data-local="dpepb-analista" href="../dpepb-analista/?src=materiais">Ver o material</a>
             <a class="dia1" data-origem href="../dpepb-analista/amostra/?src=materiais">Ler o Dia 1 grátis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  </div>
+</div></section>
+
+<!-- 2b. Tribunal Regional do Trabalho da 23ª Região: três produtos lado a lado (17/12/2026). 20,37 e 15,20: ver ../trt23/PREENCHER.md -->
+<section class="grupo" aria-labelledby="g-trt23"><div class="w">
+  <header><h2 id="g-trt23">Tribunal Regional do Trabalho da 23ª Região</h2><p>FCC · prova prevista para 16/05/2027, em Cuiabá</p></header>
+  <div class="dupla trio">
+
+  <article class="mat" id="trt23-analista" style="--c:#8C4A16">
+    <div class="in">
+      <a class="capa" data-origem href="../trt23/?src=materiais#analista" tabindex="-1" aria-hidden="true"><img src="../trt23/img/capa-an.webp" alt="Capa da Semana 1 do TRT 23 dia a dia, Analista Judiciário" width="1100" height="1557" loading="lazy"></a>
+      <div class="texto">
+        <span class="sc rot">TRT 23 · FCC</span>
+        <h3>TRT 23 dia a dia <small>Analista</small></h3>
+        <p class="cargo">Analista Judiciário, Área Judiciária</p>
+        <p class="prova" data-prova="2027-05-16"><span>Prova prevista para <b>16/05/2027</b></span></p>
+        <p class="pg">187 temas em 63 dias de estudo, com um Estudo de Caso por dia.</p>
+        <ul class="itens">
+          <li>Súmulas, OJs e teses do TST em cada tema</li>
+          <li>Treino no estilo FCC e revisão de sábado</li>
+        </ul>
+        <div class="compra">
+          <div><span class="preco"><small>12x de</small> R$ 20,37</span><p class="ate">ou R$ 197 à vista</p><p class="bv" data-bonus-vagas="trt23-analista" data-bonus-total="20" hidden></p></div>
+          <div class="botoes">
+            <a class="btn" data-origem data-local="trt23-analista" href="../trt23/?src=materiais#analista">Ver o material</a>
+            <a class="dia1" data-origem href="../trt23/amostra/?src=materiais#analista">Ler o Dia 1 grátis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="mat" id="trt23-oficial" style="--c:#8C4A16">
+    <div class="in">
+      <a class="capa" data-origem href="../trt23/?src=materiais#oficial" tabindex="-1" aria-hidden="true"><img src="../trt23/img/capa-oj.webp" alt="Capa da Semana 1 do TRT 23 dia a dia, Oficial de Justiça" width="1100" height="1557" loading="lazy"></a>
+      <div class="texto">
+        <span class="sc rot">TRT 23 · FCC</span>
+        <h3>TRT 23 dia a dia <small>Oficial</small></h3>
+        <p class="cargo">Oficial de Justiça Avaliador Federal</p>
+        <p class="prova" data-prova="2027-05-16"><span>Prova prevista para <b>16/05/2027</b></span></p>
+        <p class="pg">184 temas em 62 dias de estudo, com uma Redação por dia.</p>
+        <ul class="itens">
+          <li>Súmulas, OJs e teses do TST em cada tema</li>
+          <li>Casos na diligência: mandado, penhora e avaliação</li>
+        </ul>
+        <div class="compra">
+          <div><span class="preco"><small>12x de</small> R$ 20,37</span><p class="ate">ou R$ 197 à vista</p><p class="bv" data-bonus-vagas="trt23-oficial" data-bonus-total="20" hidden></p></div>
+          <div class="botoes">
+            <a class="btn" data-origem data-local="trt23-oficial" href="../trt23/?src=materiais#oficial">Ver o material</a>
+            <a class="dia1" data-origem href="../trt23/amostra/?src=materiais#oficial">Ler o Dia 1 grátis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="mat" id="trt23-tecnico" style="--c:#8C4A16">
+    <div class="in">
+      <a class="capa" data-origem href="../trt23/?src=materiais#tecnico" tabindex="-1" aria-hidden="true"><img src="../trt23/img/capa-tec.webp" alt="Capa da Semana 1 do TRT 23 dia a dia, Técnico Judiciário" width="1100" height="1557" loading="lazy"></a>
+      <div class="texto">
+        <span class="sc rot">TRT 23 · FCC</span>
+        <h3>TRT 23 dia a dia <small>Técnico</small></h3>
+        <p class="cargo">Técnico Judiciário, Área Administrativa</p>
+        <p class="prova" data-prova="2027-05-16"><span>Prova prevista para <b>16/05/2027</b></span></p>
+        <p class="pg">138 temas em 46 dias de estudo, com uma Redação por dia.</p>
+        <ul class="itens">
+          <li>Noções de Administração Pública do cargo 08</li>
+          <li>Súmulas, OJs e teses do TST em cada tema</li>
+        </ul>
+        <div class="compra">
+          <div><span class="preco"><small>12x de</small> R$ 15,20</span><p class="ate">ou R$ 147 à vista</p><p class="bv" data-bonus-vagas="trt23-tecnico" data-bonus-total="20" hidden></p></div>
+          <div class="botoes">
+            <a class="btn" data-origem data-local="trt23-tecnico" href="../trt23/?src=materiais#tecnico">Ver o material</a>
+            <a class="dia1" data-origem href="../trt23/amostra/?src=materiais#tecnico">Ler o Dia 1 grátis</a>
           </div>
         </div>
       </div>
@@ -513,10 +601,11 @@ fbq('track','ViewContent',{content_name:'Materiais por prova'});
   document.querySelectorAll("[data-bonus-vagas]").forEach(function(el){
     var n=Number(v[el.getAttribute("data-bonus-vagas")]);
     if(!isFinite(n)||n<1)return;
-    n=Math.min(10,Math.floor(n));
+    var tot=Number(el.getAttribute("data-bonus-total"))||10;
+    n=Math.min(tot,Math.floor(n));
     var k=el.getAttribute("data-bonus-vagas");
     /* TJSP sem número de vagas (GB, 11/12/2026) */
-    el.textContent="Bônus: cronograma personalizado · "+(k==="tjsp"?"ainda há vagas":(n===1?"resta 1":"restam "+n)+" de 10 vagas");
+    el.textContent="Bônus: cronograma personalizado · "+(k==="tjsp"?"ainda há vagas":(n===1?"resta 1":"restam "+n)+" de "+tot+" vagas");
     el.hidden=false;algum=true;
   });
   if(algum)document.querySelectorAll("[data-bonus-geral]").forEach(function(el){el.hidden=false});

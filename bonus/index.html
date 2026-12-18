@@ -151,6 +151,8 @@ const ANALISTA = 'Analista e Oficial de Justiça';
 const TECNICO = 'Técnico Judiciário';
 const DISC_OAB = [
   'Ética Profissional (Estatuto e Código de Ética da OAB)', 'Filosofia do Direito', 'Direito Constitucional', 'Direitos Humanos', 'Direito Eleitoral', 'Direito Internacional', 'Direito Financeiro', 'Direito Tributário', 'Direito Administrativo', 'Direito Ambiental', 'Direito Civil', 'Estatuto da Criança e do Adolescente', 'Direito do Consumidor', 'Direito Empresarial', 'Direito Processual Civil', 'Direito Penal', 'Direito Processual Penal', 'Direito Previdenciário', 'Direito do Trabalho', 'Direito Processual do Trabalho'];
+const DISC_TRT23_BAS = ['Língua Portuguesa', 'Matemática e Raciocínio Lógico', 'Noções de Informática', 'Legislação do TRT 23 (Regimento Interno, Estatuto de Conduta e resoluções)', 'Direitos Humanos e Direitos das Pessoas com Deficiência', 'Noções de Gestão de Pessoas'];
+const DISC_TRT23_ESP = DISC_TRT23_BAS.concat(['Direito Constitucional', 'Direito Administrativo', 'Direito do Trabalho', 'Direito Processual do Trabalho', 'Direito Civil', 'Direito Processual Civil', 'Noções de Direito Previdenciário']);
 const MATERIAIS = {
   oab: { nome: 'OAB 1ª fase em 30 dias', cor: '#5A1A2B', prova: '10/01/2027 (data provável)', comeco: 'O plano começa em 30/11.', disc: DISC_OAB },
   'oab-100dias': { nome: 'OAB 1ª fase em 100 dias', cor: '#1C3A2E', prova: '09/05/2027 (prevista)', comeco: 'O plano vai de 11/01 a 08/05/2027.', disc: DISC_OAB },
@@ -172,7 +174,11 @@ const MATERIAIS = {
     'Língua Portuguesa', 'Legislação da Defensoria (LC 80/1994 e leis da Paraíba)', 'Direito Constitucional', 'Direito Administrativo', 'Direito Civil', 'Direito do Consumidor', 'Direito Processual Civil', 'Direito Penal', 'Direito Processual Penal', 'Direitos Humanos', 'Grupos vulneráveis (criança, idoso, pessoa com deficiência, mulher, pessoa em situação de rua)', 'Redação (discursiva)'] },
   extremoz: { nome: 'Extremoz dia a dia, Professor', cor: '#2D5B5A', prova: '28/02/2027', vagasTotal: 20, cargos: {
     'Educação Infantil': ['Língua Portuguesa', 'Noções de Informática', 'Conhecimentos Gerais e do Município de Extremoz/RN', 'Conhecimentos Específicos do Cargo (Educação Infantil)', 'Discursiva'],
-    'Anos Iniciais do Ensino Fundamental': ['Língua Portuguesa', 'Noções de Informática', 'Conhecimentos Gerais e do Município de Extremoz/RN', 'Conhecimentos Específicos do Cargo (Anos Iniciais)', 'Discursiva'] } }
+    'Anos Iniciais do Ensino Fundamental': ['Língua Portuguesa', 'Noções de Informática', 'Conhecimentos Gerais e do Município de Extremoz/RN', 'Conhecimentos Específicos do Cargo (Anos Iniciais)', 'Discursiva'] } },
+  /* TRT 23 (17/12/2026): três produtos separados, 20 vagas por produto (chaves iguais às de ../bonus/vagas.js). Disciplinas pelo mapa de temas do edital. */
+  'trt23-analista': { nome: 'TRT 23 dia a dia, Analista Judiciário', cor: '#8C4A16', prova: '16/05/2027 (prevista), à tarde', vagasTotal: 20, disc: DISC_TRT23_ESP.concat(['Estudo de caso (discursiva)']) },
+  'trt23-oficial': { nome: 'TRT 23 dia a dia, Oficial de Justiça', cor: '#8C4A16', prova: '16/05/2027 (prevista), à tarde', vagasTotal: 20, disc: DISC_TRT23_ESP.concat(['Redação (discursiva)']) },
+  'trt23-tecnico': { nome: 'TRT 23 dia a dia, Técnico Judiciário', cor: '#8C4A16', prova: '16/05/2027 (prevista), de manhã', vagasTotal: 20, disc: DISC_TRT23_BAS.concat(['Direito Constitucional', 'Direito Administrativo', 'Noções de Administração Pública', 'Direito do Trabalho', 'Direito Processual do Trabalho', 'Redação (discursiva)']) }
 };
 const COR_PADRAO = '#1F3F99';
 const codigoDe = nome => Object.keys(MATERIAIS).find(k => MATERIAIS[k].nome === nome);
@@ -190,7 +196,7 @@ const jaComecou = d => d.ja_comecou === 'Já comecei';
    quando a resposta muda; "porque" é a linha "Por que pergunto". */
 const DOMINIO = ['Nunca estudei', 'Fraco(a)', 'Razoável', 'Bem'];
 const CARTA = d => { const m = mat(d); return `<div class="carta"><p>${m ? `Obrigado pela sua compra do ${esc(m.nome)}.` : 'Obrigado pela sua compra.'} Este bônus é um presente para quem confiou no meu material, e eu quero que ele sirva de verdade para a sua vida.</p><p>Eu mesmo vou ler cada resposta sua. Com elas, monto o seu <b>diagnóstico</b> (uma página, com o que vi na sua rotina e na sua base) e o seu <b>cronograma personalizado em PDF</b>: os dias do material no seu calendário real, até a prova, nos horários que você tem de fato, com as revisões no fim do dia, no fim da semana e um mês depois, e com as questões e os simulados no lugar certo. O domingo fica livre: é o Dia do Senhor, e nele não estudamos.</p><p>Leva cerca de 15 minutos. Responda pela rotina real, e não pela ideal. Se não souber alguma coisa, deixe em branco.</p><p class="assina">Gullit Belo</p></div>`; };
-const REGRAS = d => `<p><b>Como funciona o bônus</b></p><ul><li>As ${(mat(d) && mat(d).vagasTotal) || 10} vagas vão para os primeiros compradores que enviarem esta anamnese (no TRT 8, no TRT 4 e no Extremoz, os dois cargos somados). Ao enviar, confiro a sua compra pelo e-mail e confirmo a vaga.</li><li>Responda em até 7 dias depois de receber este link.</li><li>Eu entrego o diagnóstico e o cronograma em até 5 dias úteis depois de receber a anamnese.</li><li>O bônus não inclui acompanhamento, encontros nem correção de peças ou redações.</li></ul>`;
+const REGRAS = d => `<p><b>Como funciona o bônus</b></p><ul><li>As ${(mat(d) && mat(d).vagasTotal) || 10} vagas vão para os primeiros compradores que enviarem esta anamnese (no TRT 8, no TRT 4 e no Extremoz, os dois cargos somados; no TRT 23, as vagas são de cada cargo). Ao enviar, confiro a sua compra pelo e-mail e confirmo a vaga.</li><li>Responda em até 7 dias depois de receber este link.</li><li>Eu entrego o diagnóstico e o cronograma em até 5 dias úteis depois de receber a anamnese.</li><li>O bônus não inclui acompanhamento, encontros nem correção de peças ou redações.</li></ul>`;
 const ETAPAS = [
   { id: 'abertura', titulo: 'O seu cronograma', intro: '', campos: [
     { tipo: 'aviso', classe: 'sem-caixa', html: CARTA },
