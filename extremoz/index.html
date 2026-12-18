@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Extremoz dia a dia · Professor de Educação Infantil e dos Anos Iniciais</title>
-<meta name="description" content="Estudo diário para o concurso de professor da Prefeitura de Extremoz/RN (Edital 001/2026, Instituto Seleção): Educação Infantil e Anos Iniciais. Leia o Dia 1 grátis.">
+<title>Extremoz dia a dia · Educação Infantil, Anos Iniciais e Pedagogo do AEE</title>
+<meta name="description" content="Estudo diário para o concurso de professor da Prefeitura de Extremoz/RN (Edital 001/2026, Instituto Seleção): Educação Infantil, Anos Iniciais e Pedagogo do AEE. Leia o Dia 1 grátis.">
 <meta property="og:title" content="Extremoz dia a dia">
-<meta property="og:description" content="Professor de Educação Infantil e dos Anos Iniciais, Prefeitura de Extremoz/RN. Leia o Dia 1 grátis.">
+<meta property="og:description" content="Educação Infantil, Anos Iniciais e Pedagogo do AEE, Prefeitura de Extremoz/RN. Leia o Dia 1 grátis.">
 <meta property="og:image" content="https://gbelovaidarcerto-design.github.io/extremoz/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -44,7 +44,10 @@
   Imagens: páginas reais renderizadas (PyMuPDF, 1100 px, JPEG 82) de MATERIAIS - CONCURSOS/extremoz-professor-ei/producao/semana-01,
   producao-anos-iniciais/semana-01, producao/capas e resumos-semanais/EXTREMOZ-EI; capas de produto de kiwify/capa-produto-*.png.
   Regerar se os PDFs mudarem.
-  Amostras: amostra/extremoz-educacao-infantil-dia1.pdf (producao/amostra, Dia 1) e amostra/extremoz-anos-iniciais-dia1.pdf (Dia 1 dos Anos Iniciais).
+  18/12/2026: Pedagogo do AEE (32 vagas, cor #1F7A50, data-so="aee", checkout 4oIb8zN, R$ 127,70 = 12x de R$ 13,21) e as duas provas
+  no mesmo dia depois da Retificação nº 01 (AEE de manhã; EI e AI à tarde): combos EI+AEE (FkpDXIH) e AI+AEE (Pgut5gr), R$ 174,70 = 12x de R$ 18,07;
+  Adicional AEE avulso para quem já comprou (YGBzUDd, R$ 47, até 11x de R$ 5,22). Imagens aee-*.jpg do Dia 1 e do sábado da Semana 1 do AEE.
+  Amostras: amostra/extremoz-aee-dia1.pdf (Dia 1 do AEE), amostra/extremoz-educacao-infantil-dia1.pdf (producao/amostra, Dia 1) e amostra/extremoz-anos-iniciais-dia1.pdf (Dia 1 dos Anos Iniciais).
 -->
 <style>
 :root{
@@ -53,11 +56,13 @@
   --texto:#2B2B2B;--suave:#5C5A55;--fio:#E3D9C8;
   --ei:#2D5B5A;--ei-esc:#224746;--ei-tinta:#E5EFEC;
   --ai:#2F4F8F;--ai-esc:#243D70;--ai-tinta:#E7ECF6;
+  --aee:#1F7A50;--aee-esc:#17603D;--aee-tinta:#E3F1E8;
   --cor:var(--ei);--cor-esc:var(--ei-esc);--tinta:var(--ei-tinta);
   --serif:'Literata',Georgia,'Times New Roman',serif;--sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 body[data-cargo=ai]{--cor:var(--ai);--cor-esc:var(--ai-esc);--tinta:var(--ai-tinta)}
-body[data-cargo=ei] [data-so=ai],body[data-cargo=ai] [data-so=ei]{display:none!important}
+body[data-cargo=aee]{--cor:var(--aee);--cor-esc:var(--aee-esc);--tinta:var(--aee-tinta)}
+body:not([data-cargo=ei]) [data-so=ei],body:not([data-cargo=ai]) [data-so=ai],body:not([data-cargo=aee]) [data-so=aee]{display:none!important}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--texto);font:400 18px/1.55 var(--sans);overflow-x:hidden}
@@ -85,14 +90,14 @@ p{margin:0}
 .link-dia1:active{transform:translateY(1px)}
 
 /* escolha de cargo */
-.escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;max-width:560px}
+.escolha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;max-width:640px}
 .escolha legend{grid-column:1/-1;font-size:15px;font-weight:600;color:var(--suave);margin-bottom:8px;padding:0}
 fieldset.escolha{border:0;padding:0;min-width:0}
 .op{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 14px 13px 44px;border:2px solid var(--fio);border-radius:16px;background:var(--sup);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
 .op::before{content:"";position:absolute;left:14px;top:17px;width:18px;height:18px;border-radius:50%;border:2px solid var(--k);background:var(--sup);transition:box-shadow .2s}
 .op b{font:650 17px/1.2 var(--serif);color:var(--k)}
 .op span{font-size:14px;color:var(--suave)}
-.op[data-k=ei]{--k:var(--ei);--kt:var(--ei-tinta)}.op[data-k=ai]{--k:var(--ai);--kt:var(--ai-tinta)}
+.op[data-k=ei]{--k:var(--ei);--kt:var(--ei-tinta)}.op[data-k=ai]{--k:var(--ai);--kt:var(--ai-tinta)}.op[data-k=aee]{--k:var(--aee);--kt:var(--aee-tinta)}
 .op:hover{border-color:var(--k);transform:translateY(-2px)}
 .op:active{transform:translateY(1px)}
 .op[aria-checked=true]{border-color:var(--k);background:var(--kt)}
@@ -152,9 +157,12 @@ figcaption b{color:var(--texto);font-weight:600}
 /* oferta: um cartão por cargo */
 .oferta{padding-block:76px}
 .oferta>.w>h2{font-size:clamp(32px,4.6vw,50px);line-height:1.08}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.cards.duas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-top:22px}
 .card{--k:var(--ei);--ke:var(--ei-esc);--kt:var(--ei-tinta);display:flex;flex-direction:column;background:var(--sup);border:2px solid var(--fio);border-radius:20px;padding:20px 22px 22px;scroll-margin-top:20px;transition:border-color .2s,background .2s}
 .card.ai{--k:var(--ai);--ke:var(--ai-esc);--kt:var(--ai-tinta)}
+.card.aee{--k:var(--aee);--ke:var(--aee-esc);--kt:var(--aee-tinta)}
+.card .desc{margin-top:8px;font-size:15.5px;color:var(--suave);line-height:1.45}
 .card .capa{border-radius:12px;overflow:hidden;border:1px solid var(--fio);aspect-ratio:1/.62}
 .card .capa img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card h3{font-size:clamp(22px,2.6vw,27px);line-height:1.15;margin-top:16px;color:var(--k)}
@@ -168,7 +176,14 @@ figcaption b{color:var(--texto);font-weight:600}
 .card .link-dia1:hover{background:var(--kt)}
 .card .sel{margin-top:10px;font-size:14px;font-weight:600;color:var(--k);min-height:20px}
 .card .sel button{background:none;border:0;padding:0;color:var(--k);font-weight:600;text-decoration:underline;cursor:pointer}
-body[data-cargo=ei] .card.ei,body[data-cargo=ai] .card.ai{border-color:var(--k);background:var(--kt)}
+body[data-cargo=ei] .card.ei:not(.combo),body[data-cargo=ai] .card.ai:not(.combo),body[data-cargo=aee] .card.aee{border-color:var(--k);background:var(--kt)}
+.duas-provas{margin-top:56px;max-width:760px}
+.duas-provas h3{font-size:clamp(26px,3.4vw,36px);line-height:1.12}
+.duas-provas>p{margin-top:10px;font-size:17px;color:var(--suave)}
+.ja-comprou{margin-top:18px;padding:16px 18px;border:2px dashed var(--aee);border-radius:16px;font-size:16px;line-height:1.45;max-width:760px}
+.ja-comprou a{color:var(--aee);font-weight:700}
+.duas-linha{margin-top:10px;font-size:15.5px;color:var(--suave)}
+.duas-linha a{color:var(--cor);font-weight:600}
 .turno{margin-top:16px;font-size:15.5px;color:var(--suave)}
 .inclui{list-style:none;margin:40px 0 0;padding:0;max-width:760px;font-size:18px;line-height:1.45}
 .inclui li{padding:12px 0 12px 30px;border-top:1px solid var(--fio);position:relative}
@@ -202,13 +217,14 @@ dialog.zoom .fechar{position:fixed;top:12px;right:14px;width:44px;height:44px;bo
 @media (max-width:860px){
   .trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 10px}
   .trio figure{scroll-snap-align:center}
-  .duo,.cards{grid-template-columns:1fr}
+  .duo,.cards,.cards.duas{grid-template-columns:1fr}
 }
 @media (max-width:760px){.barra{display:flex}footer{padding-bottom:100px}}
 @media (max-width:560px){
   body{font-size:17px}
   .w{padding-inline:18px}
   .arco{width:150px;right:-34px;top:56px}
+  .escolha{grid-template-columns:1fr}
   .op{padding:12px 10px 12px 38px}.op::before{left:11px;top:15px}
   .op b{font-size:16px}
   .abre .acao .btn{width:100%}
@@ -243,6 +259,7 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
   <nav>
     <a class="link-dia1" data-so="ei" data-origem data-amostra data-local="menu" href="amostra/extremoz-educacao-infantil-dia1.pdf">Dia 1 grátis</a>
     <a class="link-dia1" data-so="ai" data-origem data-amostra data-local="menu" href="amostra/extremoz-anos-iniciais-dia1.pdf">Dia 1 grátis</a>
+    <a class="link-dia1" data-so="aee" data-origem data-amostra data-local="menu" href="amostra/extremoz-aee-dia1.pdf">Dia 1 grátis</a>
   </nav>
 </div></header>
 
@@ -259,14 +276,18 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
       <legend>Qual é o seu cargo?</legend>
       <button type="button" class="op" role="radio" data-k="ei" aria-checked="true"><b>Educação Infantil</b><span>100 vagas</span></button>
       <button type="button" class="op" role="radio" data-k="ai" aria-checked="false"><b>Anos Iniciais</b><span>130 vagas</span></button>
+      <button type="button" class="op" role="radio" data-k="aee" aria-checked="false"><b>Pedagogo do AEE</b><span>32 vagas</span></button>
     </fieldset>
     <div class="acao" id="cta1">
         <a class="btn" data-so="ei" data-comprar="ei" data-local="topo" href="https://pay.kiwify.com.br/JAS0AJO">Quero o de Educação Infantil</a>
         <a class="btn" data-so="ai" data-comprar="ai" data-local="topo" href="https://pay.kiwify.com.br/naTNxgk">Quero o de Anos Iniciais</a>
+        <a class="btn" data-so="aee" data-comprar="aee" data-local="topo" href="https://pay.kiwify.com.br/4oIb8zN">Quero o do AEE</a>
       <a class="link-dia1" data-so="ei" data-origem data-amostra data-local="topo" href="amostra/extremoz-educacao-infantil-dia1.pdf">Ler o Dia 1 grátis</a>
       <a class="link-dia1" data-so="ai" data-origem data-amostra data-local="topo" href="amostra/extremoz-anos-iniciais-dia1.pdf">Ler o Dia 1 grátis</a>
+      <a class="link-dia1" data-so="aee" data-origem data-amostra data-local="topo" href="amostra/extremoz-aee-dia1.pdf">Ler o Dia 1 grátis</a>
     </div>
         <p class="preco-linha"><b>12x de R$ 13,21</b> ou R$ 127,70 à vista, por cargo, com tudo incluído</p>
+    <p class="duas-linha">Vai fazer o AEE de manhã e o seu cargo à tarde? <a href="#duas" data-local="topo-duas">Veja o material das duas provas</a></p>
     <p class="faltam" data-faltam="2027-02-28" hidden><span></span></p>
   </div>
   <div class="mesa">
@@ -274,6 +295,8 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
     <button type="button" class="pg" data-so="ai"><img src="img/ai-conceitos.jpg" alt="Página do Dia 1 dos Anos Iniciais: alfabetização e letramento em quadro e o trecho da BNCC" width="1100" height="1557" loading="lazy"></button>
     <p data-so="ei">Dia 1 da Educação Infantil, página 3</p>
     <p data-so="ai">Dia 1 dos Anos Iniciais, página 3</p>
+    <button type="button" class="pg" data-so="aee"><img src="img/aee-conceitos.jpg" alt="Página do Dia 1 do AEE: as quatro fases da educação especial e o modelo social da deficiência na LBI" width="1100" height="1557" loading="lazy"></button>
+    <p data-so="aee">Dia 1 do AEE, página 3</p>
   </div>
 </div></div>
 
@@ -291,11 +314,18 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
     <figure><button type="button" class="pg"><img src="img/ai-dcn.jpg" alt="DCN do Ensino Fundamental de 9 anos com os artigos grifados e os anos iniciais por dentro" width="1100" height="1557" loading="lazy"></button><figcaption><b>DCN do Fundamental</b> com o artigo grifado</figcaption></figure>
     <figure><button type="button" class="pg"><img src="img/ai-gabarito.jpg" alt="Gabarito comentado do Dia 1 dos Anos Iniciais, alternativa por alternativa" width="1100" height="1557" loading="lazy"></button><figcaption><b>Gabarito comentado</b>, letra por letra</figcaption></figure>
   </div>
+  <div class="trio" data-so="aee">
+    <figure><button type="button" class="pg"><img src="img/aee-isca-certo.jpg" alt="O que a banca escreve errado sobre inclusão e o que a LBI, a Convenção e o Decreto 12.686/2025 dizem" width="1100" height="1557" loading="lazy"></button><figcaption><b>A isca e o certo</b>, com o decreto de 2025</figcaption></figure>
+    <figure><button type="button" class="pg"><img src="img/aee-gabarito.jpg" alt="Gabarito comentado do Dia 1 do AEE, alternativa por alternativa" width="1100" height="1557" loading="lazy"></button><figcaption><b>Gabarito comentado</b>, letra por letra</figcaption></figure>
+    <figure><button type="button" class="pg"><img src="img/aee-recuperacao.jpg" alt="Recuperação ativa do Dia 1 do AEE: perguntas para responder sem consultar" width="1100" height="1557" loading="lazy"></button><figcaption><b>Recuperação ativa</b> para fechar o dia</figcaption></figure>
+  </div>
   <div class="fecho">
         <p class="qual" data-so="ei"><b>Educação Infantil</b>12x de R$ 13,21 ou R$ 127,70, Semana 1 liberada na compra</p>
     <p class="qual" data-so="ai"><b>Anos Iniciais</b>12x de R$ 13,21 ou R$ 127,70, Semana 1 liberada na compra</p>
+    <p class="qual" data-so="aee"><b>Pedagogo do AEE</b>12x de R$ 13,21 ou R$ 127,70, Semana 1 liberada na compra</p>
     <a class="btn" data-so="ei" data-comprar="ei" data-local="dentro" href="https://pay.kiwify.com.br/JAS0AJO">Quero começar</a>
     <a class="btn" data-so="ai" data-comprar="ai" data-local="dentro" href="https://pay.kiwify.com.br/naTNxgk">Quero começar</a>
+    <a class="btn" data-so="aee" data-comprar="aee" data-local="dentro" href="https://pay.kiwify.com.br/4oIb8zN">Quero começar</a>
   </div>
 </div></section>
 
@@ -310,11 +340,17 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
     <figure><button type="button" class="pg"><img src="img/ai-discursiva.jpg" alt="Discursiva do Dia 6 dos Anos Iniciais: critérios do edital, texto de apoio e comando sobre alfabetizar letrando" width="1100" height="1557" loading="lazy"></button><figcaption><b>Os critérios do edital</b>, o texto de apoio e o comando</figcaption></figure>
     <figure><button type="button" class="pg"><img src="img/ai-espelho.jpg" alt="Texto-modelo sobre alfabetizar letrando no 1º e no 2º ano e o espelho de correção" width="1100" height="1557" loading="lazy"></button><figcaption><b>Texto-modelo e espelho</b> para corrigir o seu</figcaption></figure>
   </div>
+  <div class="duo" data-so="aee">
+    <figure><button type="button" class="pg"><img src="img/aee-discursiva.jpg" alt="Discursiva do sábado do AEE: os critérios do item 13.3.1 e o que o examinador olha em cada um" width="1100" height="1557" loading="lazy"></button><figcaption><b>Os critérios do edital</b> e o peso de cada um</figcaption></figure>
+    <figure><button type="button" class="pg"><img src="img/aee-espelho.jpg" alt="Texto-modelo do estudo de caso ao plano de AEE e o espelho de correção" width="1100" height="1557" loading="lazy"></button><figcaption><b>Do estudo de caso ao plano de AEE</b>, com texto-modelo e espelho</figcaption></figure>
+  </div>
   <div class="fecho">
     <p class="qual" data-so="ei"><b>Educação Infantil</b>Uma Discursiva comentada por semana</p>
     <p class="qual" data-so="ai"><b>Anos Iniciais</b>Uma Discursiva comentada por semana</p>
+    <p class="qual" data-so="aee"><b>Pedagogo do AEE</b>Uma Discursiva comentada por semana</p>
     <a class="btn" data-so="ei" data-comprar="ei" data-local="discursiva" href="https://pay.kiwify.com.br/JAS0AJO">Quero começar</a>
     <a class="btn" data-so="ai" data-comprar="ai" data-local="discursiva" href="https://pay.kiwify.com.br/naTNxgk">Quero começar</a>
+    <a class="btn" data-so="aee" data-comprar="aee" data-local="discursiva" href="https://pay.kiwify.com.br/4oIb8zN">Quero começar</a>
   </div>
 </div></section>
 
@@ -329,9 +365,14 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
     <figure><button type="button" class="pg"><img src="img/ai-capa.jpg" alt="Capa da Semana 1 dos Anos Iniciais com os temas dos seis dias" width="1100" height="1557" loading="lazy"></button><figcaption><b>Semana 1</b>, liberada na compra</figcaption></figure>
     <figure><button type="button" class="pg"><img src="img/ai-folha-revisao.jpg" alt="Folha de revisão da Semana 1 dos Anos Iniciais com os 15 temas resumidos" width="1100" height="1557" loading="lazy"></button><figcaption><b>Folha de revisão</b> no fim de cada semana</figcaption></figure>
   </div>
+  <div class="duo" data-so="aee">
+    <figure><button type="button" class="pg"><img src="img/aee-capa.jpg" alt="Capa da Semana 1 do AEE com os temas dos seis dias" width="1100" height="1557" loading="lazy"></button><figcaption><b>Semana 1</b>, liberada na compra</figcaption></figure>
+    <figure><button type="button" class="pg"><img src="img/aee-folha-revisao.jpg" alt="Folha de revisão da Semana 1 do AEE com os temas resumidos" width="1100" height="1557" loading="lazy"></button><figcaption><b>Folha de revisão</b> no fim de cada semana</figcaption></figure>
+  </div>
   <div class="fecho">
     <p class="qual" data-so="ei"><b>Educação Infantil</b>10 semanas e a Semana da Prova</p>
     <p class="qual" data-so="ai"><b>Anos Iniciais</b>10 semanas e a Semana da Prova</p>
+    <p class="qual" data-so="aee"><b>Pedagogo do AEE</b>10 semanas e a Semana da Prova</p>
     <a class="btn" data-local="semana" href="#cargos">Ver o que vem junto</a>
   </div>
 </div></section>
@@ -357,8 +398,40 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
         <a class="btn" data-comprar="ai" data-local="oferta-ai" href="https://pay.kiwify.com.br/naTNxgk">Quero o de Anos Iniciais</a>
       <a class="link-dia1" data-origem data-amostra data-local="oferta-ai" href="amostra/extremoz-anos-iniciais-dia1.pdf">Ler o Dia 1 grátis</a>
     </article>
+    <article class="card aee" id="checkout-aee">
+      <div class="capa"><img src="img/capa-produto-aee.jpg" alt="Capa do Extremoz dia a dia, Pedagogo de Apoio / Atendimento Educacional Especializado" width="640" height="640" loading="lazy"></div>
+      <h3>Pedagogo de Apoio / Atendimento Educacional Especializado</h3>
+      <p class="vagas">32 vagas · prova de manhã</p>
+      <p class="preco"><small>12x de</small> R$ 13,21</p>
+      <p class="avista">ou R$ 127,70 à vista no Pix, cartão ou boleto</p>
+      <a class="btn" data-comprar="aee" data-local="oferta-aee" href="https://pay.kiwify.com.br/4oIb8zN">Quero o do AEE</a>
+      <a class="link-dia1" data-origem data-amostra data-local="oferta-aee" href="amostra/extremoz-aee-dia1.pdf">Ler o Dia 1 grátis</a>
+    </article>
   </div>
-  <p class="turno">As duas provas são em 28/02/2027, no mesmo turno.</p>
+  <p class="turno">As provas são em 28/02/2027. Depois da Retificação nº 01, o Pedagogo do AEE faz a prova de manhã; Educação Infantil e Anos Iniciais, à tarde.</p>
+  <div class="duas-provas" id="duas">
+    <h3>Vai fazer duas provas no mesmo dia?</h3>
+    <p>O edital permite até duas inscrições em turnos diferentes. Português, Informática, Conhecimentos Gerais, LDB e ECA são comuns aos três cargos, então o combo traz o material completo do seu cargo da tarde e, junto, só as específicas do AEE, sem repetir o que você já estuda.</p>
+  </div>
+  <div class="cards duas">
+    <article class="card ei combo" id="checkout-ei-aee">
+      <div class="capa"><img src="img/capa-produto-ei-aee.jpg" alt="Capa do Extremoz dia a dia, Educação Infantil e Pedagogo do AEE" width="640" height="640" loading="lazy"></div>
+      <h3>Educação Infantil + AEE</h3>
+      <p class="desc">Material completo da Educação Infantil e o Adicional AEE, semana a semana.</p>
+      <p class="preco"><small>12x de</small> R$ 18,07</p>
+      <p class="avista">ou R$ 174,70 à vista no Pix, cartão ou boleto</p>
+      <a class="btn" data-comprar="eiaee" data-local="oferta-ei-aee" href="https://pay.kiwify.com.br/FkpDXIH">Quero as duas provas</a>
+    </article>
+    <article class="card ai combo" id="checkout-ai-aee">
+      <div class="capa"><img src="img/capa-produto-ai-aee.jpg" alt="Capa do Extremoz dia a dia, Anos Iniciais e Pedagogo do AEE" width="640" height="640" loading="lazy"></div>
+      <h3>Anos Iniciais + AEE</h3>
+      <p class="desc">Material completo dos Anos Iniciais e o Adicional AEE, semana a semana.</p>
+      <p class="preco"><small>12x de</small> R$ 18,07</p>
+      <p class="avista">ou R$ 174,70 à vista no Pix, cartão ou boleto</p>
+      <a class="btn" data-comprar="aiaee" data-local="oferta-ai-aee" href="https://pay.kiwify.com.br/Pgut5gr">Quero as duas provas</a>
+    </article>
+  </div>
+  <p class="ja-comprou">Já tem o material de Educação Infantil ou de Anos Iniciais? Acrescente só o Adicional AEE por R$ 47: <a data-comprar="adic" data-local="ja-comprou" href="https://pay.kiwify.com.br/YGBzUDd">quero o Adicional AEE</a>.</p>
   <ul class="inclui">
     <li><b>10 semanas de conteúdo e a Semana da Prova</b>, um dia de cada vez</li>
     <li><b>Normas da educação: o que cai e como cai</b>, bônus</li>
@@ -376,8 +449,10 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
   <div class="acao">
     <a class="btn" data-so="ei" data-comprar="ei" data-local="final" href="https://pay.kiwify.com.br/JAS0AJO">Quero o de Educação Infantil</a>
     <a class="btn" data-so="ai" data-comprar="ai" data-local="final" href="https://pay.kiwify.com.br/naTNxgk">Quero o de Anos Iniciais</a>
+    <a class="btn" data-so="aee" data-comprar="aee" data-local="final" href="https://pay.kiwify.com.br/4oIb8zN">Quero o do AEE</a>
     <a class="link-dia1" data-so="ei" data-origem data-amostra data-local="final" href="amostra/extremoz-educacao-infantil-dia1.pdf">Ler o Dia 1 grátis</a>
     <a class="link-dia1" data-so="ai" data-origem data-amostra data-local="final" href="amostra/extremoz-anos-iniciais-dia1.pdf">Ler o Dia 1 grátis</a>
+    <a class="link-dia1" data-so="aee" data-origem data-amostra data-local="final" href="amostra/extremoz-aee-dia1.pdf">Ler o Dia 1 grátis</a>
   </div>
 </div></section>
 </main>
@@ -385,9 +460,11 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
 <div class="barra" id="barra">
     <p data-so="ei">Educação Infantil<span>12x de R$ 13,21</span></p>
   <p data-so="ai">Anos Iniciais<span>12x de R$ 13,21</span></p>
+  <p data-so="aee">Pedagogo do AEE<span>12x de R$ 13,21</span></p>
   <button type="button" class="trocar" data-trocar>Trocar</button>
   <a class="btn mini" data-so="ei" data-comprar="ei" data-local="barra" href="https://pay.kiwify.com.br/JAS0AJO">Comprar</a>
   <a class="btn mini" data-so="ai" data-comprar="ai" data-local="barra" href="https://pay.kiwify.com.br/naTNxgk">Comprar</a>
+  <a class="btn mini" data-so="aee" data-comprar="aee" data-local="barra" href="https://pay.kiwify.com.br/4oIb8zN">Comprar</a>
 </div>
 
 <footer><div class="w"><span>Material independente, sem vínculo com a Prefeitura de Extremoz ou com o Instituto Seleção.</span><span><a href="../">@mentoriagb</a> · <a href="../privacidade/">Privacidade</a></span></div></footer>
@@ -412,8 +489,9 @@ fbq('track','ViewContent',{content_name:'Extremoz dia a dia · página de vendas
 <script>
 /* ====== CHECKOUT: ÚNICO LUGAR DOS LINKS DE COMPRA ======
    Links do checkout Kiwify de cada cargo (ei = Educação Infantil, ai = Anos Iniciais). */
-var CHECKOUT={ei:"https://pay.kiwify.com.br/JAS0AJO",ai:"https://pay.kiwify.com.br/naTNxgk"};
-var NOMES={ei:"Extremoz dia a dia · Educação Infantil",ai:"Extremoz dia a dia · Anos Iniciais"};
+var CHECKOUT={ei:"https://pay.kiwify.com.br/JAS0AJO",ai:"https://pay.kiwify.com.br/naTNxgk",aee:"https://pay.kiwify.com.br/4oIb8zN",eiaee:"https://pay.kiwify.com.br/FkpDXIH",aiaee:"https://pay.kiwify.com.br/Pgut5gr",adic:"https://pay.kiwify.com.br/YGBzUDd"};
+var NOMES={ei:"Extremoz dia a dia · Educação Infantil",ai:"Extremoz dia a dia · Anos Iniciais",aee:"Extremoz dia a dia · Pedagogo do AEE",eiaee:"Extremoz dia a dia · Educação Infantil + AEE",aiaee:"Extremoz dia a dia · Anos Iniciais + AEE",adic:"Extremoz dia a dia · Adicional AEE"};
+var CARGOS=["ei","ai","aee"],TEMA={ei:"#2D5B5A",ai:"#2F4F8F",aee:"#1F7A50"};
 
 (function(){
   var q=new URLSearchParams(location.search),keep=new URLSearchParams();
@@ -422,27 +500,28 @@ var NOMES={ei:"Extremoz dia a dia · Educação Infantil",ai:"Extremoz dia a dia
   /* escolha de cargo: ?cargo=ai|ei, depois a última escolha neste navegador */
   var CH="extremoz-cargo",body=document.body;
   function marcar(k,origem){
-    if(k!=="ei"&&k!=="ai")return;
+    if(CARGOS.indexOf(k)<0)return;
     body.setAttribute("data-cargo",k);
     document.querySelectorAll(".op").forEach(function(o){o.setAttribute("aria-checked",o.getAttribute("data-k")===k?"true":"false")});
-    var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==="ai"?"#2F4F8F":"#2D5B5A";
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.content=TEMA[k];
     try{localStorage.setItem(CH,k)}catch(e){}
     if(origem&&window.fbq)fbq("trackCustom","EscolheuCargo",{content_name:NOMES[k],local:origem});
   }
   var ini=(q.get("cargo")||"").toLowerCase();
-  if(ini!=="ei"&&ini!=="ai"){try{ini=localStorage.getItem(CH)}catch(e){ini=null}}
+  function prox(k){return CARGOS[(CARGOS.indexOf(k)+1)%CARGOS.length]}
+  if(CARGOS.indexOf(ini)<0){try{ini=localStorage.getItem(CH)}catch(e){ini=null}}
   marcar(ini||"ei");
   document.querySelectorAll(".op").forEach(function(o){o.addEventListener("click",function(){marcar(o.getAttribute("data-k"),"topo")})});
-  document.querySelectorAll("[data-trocar]").forEach(function(b){b.addEventListener("click",function(){marcar(body.getAttribute("data-cargo")==="ei"?"ai":"ei","barra")})});
+  document.querySelectorAll("[data-trocar]").forEach(function(b){b.addEventListener("click",function(){marcar(prox(body.getAttribute("data-cargo")),"barra")})});
   /* setas do teclado entre as duas opções */
   document.querySelector(".escolha").addEventListener("keydown",function(e){
     if(!/Arrow(Left|Right|Up|Down)/.test(e.key))return;e.preventDefault();
-    var k=body.getAttribute("data-cargo")==="ei"?"ai":"ei";marcar(k,"teclado");document.querySelector('.op[data-k="'+k+'"]').focus();
+    var a=body.getAttribute("data-cargo"),k=/Left|Up/.test(e.key)?CARGOS[(CARGOS.indexOf(a)+2)%3]:prox(a);marcar(k,"teclado");document.querySelector('.op[data-k="'+k+'"]').focus();
   });
 
   document.querySelectorAll("a[data-comprar]").forEach(function(a){
     var k=a.getAttribute("data-comprar"),link=CHECKOUT[k]||"#cargos",tem=/^https:\/\//.test(link);
-    if(tem){var u=new URL(link);u.searchParams.set("src","extremoz-"+k);keep.forEach(function(v,c){u.searchParams.set(c,v)});a.href=u.toString()}
+    if(tem){var u=new URL(link);u.searchParams.set("src",keep.get("src")||("extremoz-"+k));keep.forEach(function(v,c){u.searchParams.set(c,v)});a.href=u.toString()}
     else a.setAttribute("href",link);
     a.addEventListener("click",function(){
       if(!tem)marcar(k);
@@ -453,7 +532,7 @@ var NOMES={ei:"Extremoz dia a dia · Educação Infantil",ai:"Extremoz dia a dia
     a.addEventListener("click",function(){if(window.fbq)fbq("trackCustom","CliqueOferta",{content_name:"Extremoz dia a dia",local:a.getAttribute("data-local")})});
   });
   document.querySelectorAll("a[data-amostra]").forEach(function(a){
-    a.addEventListener("click",function(){if(window.fbq)fbq("trackCustom","AbriuDia1",{content_name:/anos-iniciais/.test(a.getAttribute("href"))?NOMES.ai:NOMES.ei,local:a.getAttribute("data-local")||""})});
+    a.addEventListener("click",function(){if(window.fbq)fbq("trackCustom","AbriuDia1",{content_name:/anos-iniciais/.test(a.getAttribute("href"))?NOMES.ai:(/aee/.test(a.getAttribute("href"))?NOMES.aee:NOMES.ei),local:a.getAttribute("data-local")||""})});
   });
   document.querySelectorAll("a[data-origem]").forEach(function(a){
     var u=new URL(a.href,location.href);keep.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString();
