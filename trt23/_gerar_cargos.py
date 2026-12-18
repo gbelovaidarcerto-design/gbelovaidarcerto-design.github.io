@@ -88,6 +88,10 @@ def gerar(k, c):
     if m:
         ofs = [o for o in json.loads(html.unescape(m.group(1))) if o.get("nome") == c["saida"]]
         t = t.replace(m.group(0), 'data-ofertas="' + html.escape(json.dumps(ofs, ensure_ascii=False), quote=True) + '"')
+        if ofs and ofs[0].get("preco"):
+            t = t.replace('data-cupom-texto="20% de desconto em qualquer cargo até 24/12"',
+                          f'data-cupom-texto="20% de desconto até 24/12: sai por {ofs[0]["preco"]}"')
+            t = t.replace('data-chave="trt23"', f'data-chave="trt23-{k}"')
     t = t.replace("<!doctype html>", f"<!doctype html>\n<!-- Gerada por trt23/_gerar_cargos.py a partir de trt23/index.html. Não editar à mão. -->", 1)
     destino = AQUI / k / "index.html"
     destino.parent.mkdir(exist_ok=True)
