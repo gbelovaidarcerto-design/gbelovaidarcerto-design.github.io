@@ -105,6 +105,11 @@ footer .w{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wra
 /* 17/12/2026: tom por cargo (Analista cobre, Oficial verde, Técnico azul) */
 #oficial{--tinta:#2F5D3A;--escuro:#22452B;--medio:#3F7A4E}
 #tecnico{--tinta:#1F4E66;--escuro:#163A4C;--medio:#2E6A87}
+.fimam [data-cargo="oficial"]{--tinta:#2F5D3A;--escuro:#22452B}
+.fimam [data-cargo="tecnico"]{--tinta:#1F4E66;--escuro:#163A4C}
+.fimam [hidden]{display:none}
+.am-compra{text-align:center;margin:26px 0 0}
+.fimam .acao{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -121,7 +126,7 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
 <body>
 <header class="topo"><div class="w">
   <a class="marca" data-origem href="../"><b>GB</b><span class="sc">Mentoria Gullit Belo</span></a>
-  <nav><a data-origem href="../">Voltar ao material</a></nav>
+  <nav><a data-origem data-volta href="../">Voltar ao material</a></nav>
 </div><div class="filete"></div></header>
 <main>
 <div class="abre"><div class="w">
@@ -171,6 +176,7 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
       <li><img src="an/p30.webp" width="1100" height="1557" loading="lazy" alt="Analista Judiciário, Área Judiciária, Dia 1, página 30 de 31"></li>
       <li><img src="an/p31.webp" width="1100" height="1557" loading="lazy" alt="Analista Judiciário, Área Judiciária, Dia 1, página 31 de 31"></li>
     </ol>
+    <div class="acao am-compra"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/xyuFgMc?src=trt23-analista">Comprar o de Analista: 12x de R$ 20,37</a></div>
   </section>
   <section class="cargo-am" id="oficial" data-cargo="oficial">
     <header><h2>Oficial de Justiça Avaliador Federal</h2><p class="sub">O Dia 1 inteiro, 31 páginas, com a Redação.</p><a class="pdf" href="TRT23-Dia1-Oficial.pdf" download>Baixar o Dia 1 em PDF</a></header>
@@ -207,6 +213,7 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
       <li><img src="oj/p30.webp" width="1100" height="1557" loading="lazy" alt="Oficial de Justiça Avaliador Federal, Dia 1, página 30 de 31"></li>
       <li><img src="oj/p31.webp" width="1100" height="1557" loading="lazy" alt="Oficial de Justiça Avaliador Federal, Dia 1, página 31 de 31"></li>
     </ol>
+    <div class="acao am-compra"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/oPE6ZhL?src=trt23-oficial">Comprar o de Oficial: 12x de R$ 20,37</a></div>
   </section>
   <section class="cargo-am" id="tecnico" data-cargo="tecnico">
     <header><h2>Técnico Judiciário, Área Administrativa</h2><p class="sub">O Dia 1 inteiro, 30 páginas, com a Redação.</p><a class="pdf" href="TRT23-Dia1-Tecnico.pdf" download>Baixar o Dia 1 em PDF</a></header>
@@ -242,12 +249,23 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
       <li><img src="tec/p29.webp" width="1100" height="1557" loading="lazy" alt="Técnico Judiciário, Área Administrativa, Dia 1, página 29 de 30"></li>
       <li><img src="tec/p30.webp" width="1100" height="1557" loading="lazy" alt="Técnico Judiciário, Área Administrativa, Dia 1, página 30 de 30"></li>
     </ol>
+    <div class="acao am-compra"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/NPNfrJA?src=trt23-tecnico">Comprar o de Técnico: 12x de R$ 15,20</a></div>
   </section>
 </div>
 <section class="fimam"><div class="w">
   <h2>Assim é cada dia até a prova</h2>
-  <p class="linhas">Analista e Oficial: <b>12x de R$ 20,37</b> ou R$ 197 à vista.<br>Técnico: <b>12x de R$ 15,20</b> ou R$ 147 à vista.</p>
-  <div class="acao"><a class="btn" data-origem href="../#oferta">Escolher o meu cargo</a></div>
+  <div data-cargo="analista">
+    <p class="linhas">Analista Judiciário: <b>12x de R$ 20,37</b> ou R$ 197 à vista.</p>
+    <div class="acao"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/xyuFgMc?src=trt23-analista">Comprar o material de Analista</a><a class="btn vazado" data-origem href="../analista/">Ver a página do cargo</a></div>
+  </div>
+  <div data-cargo="oficial">
+    <p class="linhas">Oficial de Justiça: <b>12x de R$ 20,37</b> ou R$ 197 à vista.</p>
+    <div class="acao"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/oPE6ZhL?src=trt23-oficial">Comprar o material de Oficial</a><a class="btn vazado" data-origem href="../oficial/">Ver a página do cargo</a></div>
+  </div>
+  <div data-cargo="tecnico">
+    <p class="linhas">Técnico Judiciário: <b>12x de R$ 15,20</b> ou R$ 147 à vista.</p>
+    <div class="acao"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/NPNfrJA?src=trt23-tecnico">Comprar o material de Técnico</a><a class="btn vazado" data-origem href="../tecnico/">Ver a página do cargo</a></div>
+  </div>
   <p class="discreto">Semana 1 na compra · semana nova toda segunda · domingo livre</p>
 </div></section>
 </main>
@@ -266,8 +284,10 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
     secs.forEach(function(s){s.hidden=s.getAttribute("data-cargo")!==c});
     bts.forEach(function(b){b.setAttribute("aria-current",b.getAttribute("data-ir")===c?"true":"false")});
     if(rola)document.getElementById(c).scrollIntoView({behavior:"smooth"});
+    document.querySelectorAll("[data-volta]").forEach(function(a){var u=new URL("../"+c+"/",location.href);keep.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString()});
     if(window.fbq)fbq("trackCustom","AmostraCargo",{content_name:"TRT 23 dia a dia",cargo:c});
   }
+  document.querySelectorAll("a[data-comprar-am]").forEach(function(a){var u=new URL(a.href);keep.forEach(function(v,k){if(k!=="src")u.searchParams.set(k,v)});a.href=u.toString();a.addEventListener("click",function(){if(window.fbq)fbq("trackCustom","CliqueComprar",{content_name:"TRT 23 dia a dia",local:"amostra"})})});
   bts.forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();mostra(b.getAttribute("data-ir"),true);history.replaceState(null,"","#"+b.getAttribute("data-ir"))})});
   mostra(q.get("c")||location.hash.slice(1)||"analista",false);
 })();
