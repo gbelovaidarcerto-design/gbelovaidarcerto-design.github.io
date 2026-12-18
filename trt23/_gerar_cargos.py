@@ -82,6 +82,8 @@ def gerar(k, c):
     t = re.sub(r'<div class="barra" id="barra"><p>.*?</div>',
                f'<div class="barra" id="barra"><p>TRT 23 dia a dia · {c["curto"]}<span class="preco">12x de R$ {c["p12"]} ou R$ {c["av"]}</span></p>'
                + compra.format(loc="barra", extra="", txt="Comprar") + '</div>', t, 1, flags=re.S)
+    # cadastro do Dia 1 (dialog #dia1): o cargo da página já vem marcado
+    t = troca(t, f'name="cargo" value="{k}"', f'name="cargo" value="{k}" checked')
     # vagas e pergunta de saída só deste cargo
     t = t.replace('var ks=["trt23-analista","trt23-oficial","trt23-tecnico"]', f'var ks=["trt23-{k}"]')
     m = re.search(r'data-ofertas="([^"]*)"', t)
