@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Public+Sans:wght@600;700&display=swap">
 <!--
-  AMOSTRA DO TRT 23 DIA A DIA (17/12/2026): Dia 1 inteiro dos três cargos, sem cadastro.
+  AMOSTRA DO TRT 23 DIA A DIA (17/12/2026): Dia 1 inteiro dos três cargos, leitura aberta; o e-mail é pedido só para baixar o PDF (26/12/2026).
   Páginas e PDFs: trt23-servidor/scripts/render_pagina_venda.py, a partir de producao/TRT23-Dia1-*.pdf (regerar se os PDFs mudarem).
   HTML gerado uma vez a partir da página principal; editar à mão daqui em diante.
   Um cargo por vez (?c=analista|oficial|tecnico ou #analista etc.); sem JavaScript, os três aparecem em sequência.
@@ -110,6 +110,34 @@ footer .w{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wra
 .fimam [hidden]{display:none}
 .am-compra{text-align:center;margin:26px 0 0}
 .fimam .acao{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* Cadastro do Dia 1 grátis (18/12/2026, modelo do TJSP): só aparece quando SCRIPT_URL tem o endereço do app */
+dialog.cad{border:0;padding:0;width:min(92vw,500px);max-height:94vh;overflow:auto;background:var(--papel);color:var(--texto);border-top:5px solid var(--tinta)}
+dialog.cad::backdrop{background:rgba(42,24,8,.88)}
+.cad .in{position:relative;padding:28px 24px 24px}
+.cad .sc{display:block;font-size:12.5px;color:var(--tinta)}
+.cad h2{font-size:34px;line-height:1.05;margin-top:6px;padding-right:30px}
+.cad .sub{font-size:18px;line-height:1.4;color:var(--suave);margin-top:8px}
+.cad form{display:grid;gap:14px;margin-top:20px}
+.cad label{display:grid;gap:5px;font-family:var(--sans);font-size:14px;font-weight:600}
+.cad input[type=text],.cad input[type=email]{width:100%;font:400 19px/1.3 var(--serif);color:var(--texto);padding:11px 12px;background:#fff;border:1px solid #BDB6A4;border-radius:0}
+.cad input:focus{outline:3px solid var(--ouro);outline-offset:0;border-color:var(--tinta)}
+.cad fieldset{border:0;margin:0;padding:0;min-width:0}
+.cad legend{font-family:var(--sans);font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.cad .opcoes{display:grid;gap:8px}
+.cad label.op-cargo{display:flex;gap:10px;align-items:center;font:400 18px/1.3 var(--serif);padding:10px 12px;background:#fff;border:1px solid #BDB6A4;cursor:pointer}
+.cad label.op-cargo input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--tinta)}
+.cad label.op-cargo:has(input:checked){border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.cad label.ok{display:flex;gap:10px;align-items:flex-start;font:400 16px/1.4 var(--serif)}
+.cad label.ok input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--tinta)}
+.cad .msg{font-family:var(--sans);font-size:14px;font-weight:600;color:#9B2C1F}
+.cad .msg[hidden],.cad [hidden]{display:none}
+.cad .btn{width:100%}
+.cad .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cad .nota{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--suave);text-align:center}
+.cad .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;color:var(--tinta);font-size:26px;line-height:1;cursor:pointer}
+.cad-fim .sub mark{background:linear-gradient(transparent 55%,var(--ouro) 55%);padding:0 2px}
+.cad-fim .btn{margin-top:20px}
+@media (max-width:560px){.cad .in{padding:24px 18px 20px}.cad h2{font-size:30px}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -142,7 +170,7 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
 </div></div>
 <div class="w">
   <section class="cargo-am" id="analista" data-cargo="analista">
-    <header><h2>Analista Judiciário, Área Judiciária</h2><p class="sub">O Dia 1 inteiro, 32 páginas, com o Estudo de Caso.</p><a class="pdf" href="TRT23-Dia1-Analista.pdf" download>Baixar o Dia 1 em PDF</a></header>
+    <header><h2>Analista Judiciário, Área Judiciária</h2><p class="sub">O Dia 1 inteiro, 32 páginas, com o Estudo de Caso.</p><a class="pdf" data-pdf="analista" href="TRT23-Dia1-Analista.pdf" download>Baixar o Dia 1 em PDF</a></header>
     <ol class="paginas">
       <li><img src="an/p01.webp" width="1100" height="1557" alt="Analista Judiciário, Área Judiciária, Dia 1, página 1 de 32"></li>
       <li><img src="an/p02.webp" width="1100" height="1557" alt="Analista Judiciário, Área Judiciária, Dia 1, página 2 de 32"></li>
@@ -180,7 +208,7 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
     <div class="acao am-compra"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/xyuFgMc?src=trt23-analista">Comprar o de Analista: 12x de R$ 20,37</a></div>
   </section>
   <section class="cargo-am" id="oficial" data-cargo="oficial">
-    <header><h2>Oficial de Justiça Avaliador Federal</h2><p class="sub">O Dia 1 inteiro, 32 páginas, com a Redação.</p><a class="pdf" href="TRT23-Dia1-Oficial.pdf" download>Baixar o Dia 1 em PDF</a></header>
+    <header><h2>Oficial de Justiça Avaliador Federal</h2><p class="sub">O Dia 1 inteiro, 32 páginas, com a Redação.</p><a class="pdf" data-pdf="oficial" href="TRT23-Dia1-Oficial.pdf" download>Baixar o Dia 1 em PDF</a></header>
     <ol class="paginas">
       <li><img src="oj/p01.webp" width="1100" height="1557" alt="Oficial de Justiça Avaliador Federal, Dia 1, página 1 de 32"></li>
       <li><img src="oj/p02.webp" width="1100" height="1557" alt="Oficial de Justiça Avaliador Federal, Dia 1, página 2 de 32"></li>
@@ -218,7 +246,7 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
     <div class="acao am-compra"><a class="btn" data-comprar-am href="https://pay.kiwify.com.br/oPE6ZhL?src=trt23-oficial">Comprar o de Oficial: 12x de R$ 20,37</a></div>
   </section>
   <section class="cargo-am" id="tecnico" data-cargo="tecnico">
-    <header><h2>Técnico Judiciário, Área Administrativa</h2><p class="sub">O Dia 1 inteiro, 31 páginas, com a Redação.</p><a class="pdf" href="TRT23-Dia1-Tecnico.pdf" download>Baixar o Dia 1 em PDF</a></header>
+    <header><h2>Técnico Judiciário, Área Administrativa</h2><p class="sub">O Dia 1 inteiro, 31 páginas, com a Redação.</p><a class="pdf" data-pdf="tecnico" href="TRT23-Dia1-Tecnico.pdf" download>Baixar o Dia 1 em PDF</a></header>
     <ol class="paginas">
       <li><img src="tec/p01.webp" width="1100" height="1557" alt="Técnico Judiciário, Área Administrativa, Dia 1, página 1 de 31"></li>
       <li><img src="tec/p02.webp" width="1100" height="1557" alt="Técnico Judiciário, Área Administrativa, Dia 1, página 2 de 31"></li>
@@ -273,6 +301,36 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
 </div></section>
 </main>
 <footer><div class="w"><span>Material independente, sem vínculo com o Tribunal Regional do Trabalho da 23ª Região ou com a Fundação Carlos Chagas.</span><span><a data-origem href="../">TRT 23 dia a dia</a> · <a href="../../privacidade/">Privacidade</a></span></div></footer>
+
+<dialog class="cad" id="dia1" aria-labelledby="dia1-t"><div class="in">
+  <button class="x" type="button" aria-label="Fechar" data-fechar>×</button>
+  <div class="cad-form">
+    <span class="sc">Dia 1 grátis</span>
+    <h2 id="dia1-t">Baixe o Dia 1 em PDF</h2>
+    <p class="sub">O PDF baixa na hora e também vai para o seu e-mail. Para ler aqui na página, não precisa de cadastro.</p>
+    <form novalidate>
+      <label>Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Seu e-mail<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <fieldset><legend>Seu cargo</legend><div class="opcoes">
+        <label class="op-cargo"><input type="radio" name="cargo" value="analista" required><span>Analista Judiciário, Área Judiciária</span></label>
+        <label class="op-cargo"><input type="radio" name="cargo" value="oficial"><span>Oficial de Justiça Avaliador Federal</span></label>
+        <label class="op-cargo"><input type="radio" name="cargo" value="tecnico"><span>Técnico Judiciário, Área Administrativa</span></label>
+      </div></fieldset>
+      <label class="hp" aria-hidden="true">Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="ok"><input type="checkbox" name="aceite" required><span>Aceito receber o Dia 1 e e-mails sobre o TRT 23 dia a dia, com avisos das datas do concurso. Posso sair da lista quando quiser. <a href="../../privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+      <p class="msg" role="alert" hidden></p>
+      <button class="btn" type="submit">Baixar o PDF</button>
+      <p class="nota">Sem custo. Cada e-mail tem o link para sair.</p>
+    </form>
+  </div>
+  <div class="cad-fim" hidden>
+    <span class="sc">Pronto</span>
+    <h2>O seu PDF está pronto</h2>
+    <p class="sub">Se o download não começar, toque no botão. O PDF também vai para o seu e-mail; se não aparecer em alguns minutos, olhe a aba Promoções ou o spam.</p>
+    <a class="btn" data-fim href="TRT23-Dia1-Analista.pdf" download>Baixar o Dia 1</a>
+  </div>
+</div></dialog>
+
 <script>
 (function(){
   var q=new URLSearchParams(location.search),keep=new URLSearchParams();
@@ -293,6 +351,69 @@ fbq('track','ViewContent',{content_name:'TRT 23 dia a dia · amostra'});
   document.querySelectorAll("a[data-comprar-am]").forEach(function(a){var u=new URL(a.href);keep.forEach(function(v,k){if(k!=="src")u.searchParams.set(k,v)});a.href=u.toString();a.addEventListener("click",function(){if(window.fbq)fbq("trackCustom","CliqueComprar",{content_name:"TRT 23 dia a dia",local:"amostra"})})});
   bts.forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();mostra(b.getAttribute("data-ir"),true);history.replaceState(null,"","#"+b.getAttribute("data-ir"))})});
   mostra(q.get("c")||location.hash.slice(1)||"analista",false);
+})();
+</script>
+<script>
+/* Cadastro para baixar o PDF do Dia 1 (Apps Script "Captura TRT 23"; ver trt23-servidor/captura-dia1/LEIA-ME.md).
+   A leitura na página é livre. Se o envio falhar, o PDF baixa do mesmo jeito. */
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyhahQkeHV-owcFo7Zc3kF4Zg0tLZvoCQpGlRrrjZaII_sr8bz1VpPHCFrgiWFYV5ZZ/exec";
+(function(){
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SCRIPT_URL))return;
+  var dlg=document.getElementById("dia1");
+  if(!dlg||!dlg.showModal)return;
+  var f=dlg.querySelector("form"),msg=f.querySelector(".msg"),blocoForm=dlg.querySelector(".cad-form"),fim=dlg.querySelector(".cad-fim");
+  var local="",liberado=false,CHAVE="trt23-dia1",CARGOS=["analista","oficial","tecnico"];
+  function salvo(){try{return localStorage.getItem(CHAVE)||""}catch(e){return ""}}
+  function ja(){return !!salvo()}
+  function pdf(c){return document.querySelector('a[data-pdf="'+c+'"]')}
+  function cargo(){var r=f.querySelector("input[name=cargo]:checked");return r?r.value:""}
+  function abrir(l){
+    local=l||"";dlg.showModal();
+    if(window.fbq)fbq("trackCustom","AbriuCadastroDia1",{local:local,content_name:"TRT 23 dia a dia"});
+    setTimeout(function(){if(!fim.hidden)return;f.nome.focus()},50);
+  }
+  document.querySelectorAll("a[data-pdf]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      if(ja()||liberado||e.button)return;
+      e.preventDefault();
+      var r=f.querySelector('input[name=cargo][value="'+a.getAttribute("data-pdf")+'"]');if(r)r.checked=true;
+      abrir("pdf");
+    });
+  });
+  dlg.addEventListener("click",function(e){if(e.target===dlg||e.target.hasAttribute("data-fechar"))dlg.close()});
+
+  function origem(){
+    var q=new URLSearchParams(location.search),partes=[(location.pathname.replace(/^\/+|\/+$/g,"").replace(/\/index\.html$/,"")||"trt23/amostra")+(local?" · "+local:"")];
+    ["utm_source","utm_medium","utm_campaign","utm_content","src"].forEach(function(k){if(q.get(k))partes.push(k+"="+q.get(k))});
+    if(document.referrer&&document.referrer.indexOf(location.host)<0)partes.push("veio de "+document.referrer.split("?")[0]);
+    return partes.join(" · ");
+  }
+  function erro(t,campo){msg.textContent=t;msg.hidden=false;if(campo)campo.focus()}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nome=f.nome.value.trim(),email=f.email.value.trim(),cg=cargo();
+    if(nome.length<2)return erro("Escreva o seu nome.",f.nome);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return erro("Confira o e-mail: é por ele que o Dia 1 vai chegar.",f.email);
+    if(!cg)return erro("Escolha o seu cargo: o Dia 1 chega no cargo que você marcar.",f.querySelector("input[name=cargo]"));
+    if(!f.aceite.checked)return erro("Para receber, marque que aceita os e-mails.",f.aceite);
+    msg.hidden=true;
+    var b=f.querySelector("button[type=submit]");b.disabled=true;b.textContent="Enviando…";
+    var d=new URLSearchParams();
+    d.append("nome",nome);d.append("email",email.toLowerCase());d.append("cargo",cg);
+    d.append("aceite","sim");d.append("origem",origem());d.append("site",f.site.value);
+    var feito=false;
+    function liberar(){
+      if(feito)return;feito=true;
+      try{localStorage.setItem(CHAVE,cg)}catch(e){}
+      liberado=true;
+      var link=pdf(cg);fim.querySelector("[data-fim]").href=link.href;
+      if(window.fbq)fbq("track","Lead",{content_name:"TRT 23 Dia 1 grátis",content_category:cg});
+      blocoForm.hidden=true;fim.hidden=false;fim.querySelector(".btn").focus();
+      link.click();
+    }
+    fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:d}).then(liberar,liberar);
+    setTimeout(liberar,8000);
+  });
 })();
 </script>
 <script src="../../saida/saida.js" data-produto="TRT 23 dia a dia" data-ofertas="[{&quot;nome&quot;: &quot;Analista&quot;, &quot;checkout&quot;: &quot;https://pay.kiwify.com.br/xyuFgMc&quot;, &quot;preco&quot;: &quot;R$ 157,60 ou 12x de R$ 16,30&quot;}, {&quot;nome&quot;: &quot;Oficial de Justiça&quot;, &quot;checkout&quot;: &quot;https://pay.kiwify.com.br/oPE6ZhL&quot;, &quot;preco&quot;: &quot;R$ 157,60 ou 12x de R$ 16,30&quot;}, {&quot;nome&quot;: &quot;Técnico&quot;, &quot;checkout&quot;: &quot;https://pay.kiwify.com.br/NPNfrJA&quot;, &quot;preco&quot;: &quot;R$ 117,60 ou 12x de R$ 12,16&quot;}]" data-cupom="TRT2320" data-cupom-texto="20% de desconto em qualquer cargo até 24/12" data-chave="trt23-amostra" data-amostra-url="" data-cupom-ate="2026-12-24"></script>
