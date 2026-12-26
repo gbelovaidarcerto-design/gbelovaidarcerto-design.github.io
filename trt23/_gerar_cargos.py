@@ -16,7 +16,7 @@ BASE = (AQUI / "index.html").read_text(encoding="utf-8")
 CARGOS = {
     "analista": dict(curto="Analista", nome="Analista Judiciário, Área Judiciária", ck="https://pay.kiwify.com.br/xyuFgMc",
                      p12="20,37", av="197", disc="o Estudo de Caso", heroi="tst.webp",
-                     heroi_alt="Página do Dia 1 do Analista com a Súmula 276 e as teses vinculantes do TST em recursos repetitivos (IRR 240, 278 e 227), com os trechos que a banca troca marcados",
+                     heroi_alt="Página do Dia 1 do Analista com as teses vinculantes do TST em recursos repetitivos (IRR 240, 278 e 227), com os trechos que a banca troca marcados",
                      tira=["redacao-oj.webp", "tema-tec.webp"], saida="Analista"),
     "oficial": dict(curto="Oficial de Justiça", nome="Oficial de Justiça Avaliador Federal", ck="https://pay.kiwify.com.br/oPE6ZhL",
                     p12="20,37", av="197", disc="a Redação", heroi="oficial-avaliacao.webp",
