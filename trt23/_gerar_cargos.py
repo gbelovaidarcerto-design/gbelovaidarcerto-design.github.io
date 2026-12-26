@@ -51,8 +51,11 @@ def gerar(k, c):
     compra = (f'<a class="btn" data-comprar data-checkout="{c["ck"]}" data-src="trt23-{k}" '
               f'data-produto="TRT 23 dia a dia · {c["curto"]}" data-local="{{loc}}" href="{c["ck"]}"{{extra}}>{{txt}}</a>')
     t = troca(t, '<p class="cargo">Analista, Oficial de Justiça e Técnico</p>', f'<p class="cargo">{html.escape(c["nome"])}</p>')
-    t = troca(t, '<a class="btn" data-local="topo" href="#oferta" id="cta1">Escolher o meu cargo</a>',
-              compra.format(loc="topo", extra=' id="cta1"', txt="Comprar o material"))
+    botao = compra.format(loc="topo", extra=' id="cta1"', txt="Comprar o material")
+    t, n = re.subn(r'<div class="acao tres" id="cta1">.*?</div>\s*<div class="acao dia1">',
+                   lambda m: '<div class="acao">' + botao, t, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("botões do topo não encontrados")
     t = re.sub(r'<p class="agora">.*?</p>', f'<p class="agora"><mark>12x de R$ {c["p12"]}</mark> ou R$ {c["av"]} à vista no Pix, cartão ou boleto.</p>', t, 1, flags=re.S)
     t = re.sub(r'<img src="\.\./img/tst\.webp" alt="[^"]*"', f'<img src="../img/{c["heroi"]}" alt="{c["heroi_alt"]}"', t, 1)
     # páginas do rolo que são de outro cargo
@@ -82,8 +85,6 @@ def gerar(k, c):
     t = re.sub(r'<div class="barra" id="barra"><p>.*?</div>',
                f'<div class="barra" id="barra"><p>TRT 23 dia a dia · {c["curto"]}<span class="preco">12x de R$ {c["p12"]} ou R$ {c["av"]}</span></p>'
                + compra.format(loc="barra", extra="", txt="Comprar") + '</div>', t, 1, flags=re.S)
-    # cadastro do Dia 1 (dialog #dia1): o cargo da página já vem marcado
-    t = troca(t, f'name="cargo" value="{k}"', f'name="cargo" value="{k}" checked')
     # vagas e pergunta de saída só deste cargo
     t = t.replace('var ks=["trt23-analista","trt23-oficial","trt23-tecnico"]', f'var ks=["trt23-{k}"]')
     m = re.search(r'data-ofertas="([^"]*)"', t)
